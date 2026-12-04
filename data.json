@@ -5032,6 +5032,38 @@
     }
    ],
    "pinned": false
+  },
+  {
+   "id": "c1796360147211",
+   "createdAt": 1796360147211,
+   "name": "Balda",
+   "sex": "masculino",
+   "world": "seis-caras",
+   "firstApp": "Volumen 10",
+   "firstMention": "",
+   "ages": [],
+   "ranks": [],
+   "others": [],
+   "status": "vivo",
+   "tags": [],
+   "img": "",
+   "imgs": [],
+   "bio": "",
+   "bios": [],
+   "nicks": [],
+   "deathVol": "",
+   "deathOut": false,
+   "custom": [],
+   "parents": [],
+   "siblings": [],
+   "partners": [],
+   "children": [],
+   "branches": [],
+   "races": [],
+   "languages": [],
+   "places": [],
+   "monsters": [],
+   "pinned": false
   }
  ],
  "places": [
