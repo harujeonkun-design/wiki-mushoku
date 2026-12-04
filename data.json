@@ -779,7 +779,9 @@
    "deathVol": "",
    "deathOut": true,
    "custom": [],
-   "parents": [],
+   "parents": [
+    "c1793653645520"
+   ],
    "siblings": [],
    "partners": [
     "c1793679631107"
@@ -1164,7 +1166,9 @@
    "partners": [
     "c1795222928242"
    ],
-   "children": [],
+   "children": [
+    "c1792992776213"
+   ],
    "places": [],
    "branches": [],
    "races": [
