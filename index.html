@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki de Mushoku Tensei</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12161d;--card:#1b212b;--line:#2c3544;--tx:#e6eaf0;--mut:#8b96a8;--ac:#8fd0b0;--bad:#e58a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,sans-serif}
+h1,h2,h3{font-family:Lora,Georgia,serif;margin:0}
+a{color:var(--ac);cursor:pointer;text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit;background:#0f131a;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+button{cursor:pointer;background:var(--card)}button:hover{border-color:var(--ac)}
+button.pri{background:var(--ac);color:#10221a;border-color:var(--ac);font-weight:600}
+button.del{color:var(--bad)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:22px;cursor:pointer}
+nav{display:flex;gap:4px;margin-right:auto;flex-wrap:wrap}
+nav a{padding:5px 13px;border-radius:99px;color:var(--mut);border:1px solid transparent}
+nav a:hover{text-decoration:none;color:var(--tx)}
+nav a.on{background:var(--card);color:var(--tx);border-color:var(--line)}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.chip{padding:3px 11px;border-radius:99px;border:1px solid var(--line);background:none;font-size:13px}
+.chip.on{background:var(--ac);color:#10221a;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer}
+.card:hover{border-color:var(--ac)}
+.pic{width:100%;aspect-ratio:1/1;object-fit:cover;background:#0f131a;display:flex;align-items:center;justify-content:center;font:700 48px Lora,serif;color:var(--ac)}
+.card .in{padding:12px 14px}.mut{color:var(--mut);font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--mut)}
+.dot.vivo{background:var(--ac)}.dot.fallecido{background:var(--bad)}
+.sx{margin-right:5px;font-weight:700}.sx.m{color:#6cb4ff}.sx.f{color:#f48fb1}
+.page{display:grid;grid-template-columns:240px 1fr;gap:28px}
+@media(max-width:700px){.page{grid-template-columns:1fr}}
+.page .pic{border-radius:10px;font-size:90px}
+.sec{margin:0 0 18px}.sec h3{font-size:16px;margin-bottom:6px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.rel{padding:3px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.mrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--line)}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:20px;width:min(640px,94vw);max-height:90vh}
+dialog::backdrop{background:#000a}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
+form input:not([type=file]),form select,form textarea{width:100%}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.relbox{border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.relbox input{border:0;flex:1;min-width:120px;padding:4px}
+.iprev{display:flex;gap:10px;align-items:center;margin-top:8px}
+.iprev img{height:64px;border-radius:8px;background:#0f131a}
+.cf,.ar,.or,.rk,.gk{display:flex;gap:6px;margin-top:6px}
+.or select{flex:1;min-width:0}
+.gm{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:6px;margin-top:6px}
+@media(max-width:560px){.gm{grid-template-columns:1fr 1fr}.gm .gc{grid-column:1/3}}
+.card{position:relative}
+.bvh{display:flex;gap:6px}
+.bv{margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;gap:6px}
+.cruz{color:var(--mut);margin-left:5px;font-size:.9em}
+.th{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer;background:#0f131a}
+.gi{position:relative;display:inline-block}
+.gb{position:absolute;top:2px;right:2px;display:flex;gap:6px;background:#000b;border-radius:6px;padding:0 5px;font-size:12px}
+.gb a{color:#fff}
+.ro .edit{display:none!important}
+#cloudBtn{white-space:nowrap}
+#cloudBtn.warn{border-color:var(--bad);color:var(--bad)}
+#cloudBtn.ok{border-color:var(--ac)}
+#toast{position:fixed;bottom:18px;right:18px;background:var(--card);border:1px solid var(--ac);padding:10px 14px;border-radius:10px;display:none;z-index:20;gap:12px;align-items:center}
+</style>
+</head>
+<body>
+<header>
+  <h1 onclick="location.hash='#/'">Wiki de Mushoku Tensei</h1>
+  <nav id="nav" aria-label="Secciones"></nav>
+  <input id="q" type="search" placeholder="Buscar en toda la wiki (atajo: /)" aria-label="Buscar en toda la wiki" style="width:260px">
+  <button class="pri edit" id="newBtn" onclick="newItem()">Nuevo personaje</button>
+  <button id="cloudBtn" onclick="cloudClick()" aria-live="polite">💾 Local</button>
+  <button onclick="exportJSON()">Exportar</button>
+  <label class="edit" style="margin:0;display:inline"><button onclick="this.nextElementSibling.click()">Importar</button><input type="file" accept=".json" hidden onchange="importJSON(event)"></label>
+  <button class="edit" onclick="undo()">Restaurar copia previa</button>
+</header>
+<main id="app"></main>
+<div id="toast"><span id="tmsg"></span></div>
+
+<!-- Formulario de personaje -->
+<dialog id="dlg">
+<form id="f" onsubmit="save(event)">
+  <h2 id="ftitle">Nuevo personaje</h2>
+  <label>Nombre *</label><input id="fName" required>
+  <div class="g2">
+    <div><label>Sexo</label><select id="fSex"><option value="masculino">Masculino</option><option value="femenino">Femenino</option><option value="desconocido">Desconocido</option></select></div>
+    <div><label>Estado</label><select id="fSt" onchange="deathToggle()"><option>vivo</option><option>fallecido</option><option>desconocido</option></select></div>
+    <div><label>Primera aparición</label><input id="fApp" placeholder="Volumen 1"></div>
+    <div><label>Primera mención</label><input id="fMen" placeholder="Volumen 1"></div>
+    <div><label>Mundo</label><select id="fWorld"><option value="">Sin especificar</option><option value="japon">Japón</option><option value="seis-caras">Mundo de las Seis Caras</option><option value="ambos">Ambos mundos</option></select></div>
+  </div>
+  <div id="deathBox" style="display:none"><label>Muerte</label><div class="g2"><input id="fDeathVol" placeholder="Volumen en que murió (Ej: Volumen 3)" aria-label="Volumen en que murió"><label style="display:flex;gap:8px;align-items:center;margin:0;color:var(--tx)"><input type="checkbox" id="fDeathOut" style="width:auto" onchange="deathToggle()"> Murió fuera de la obra</label></div></div>
+  <label>Edad por volumen</label><div id="ages"></div>
+  <button type="button" onclick="addAge()" style="margin-top:6px">Agregar edad</button>
+  <label>Rango de aventurero por volumen (gremio)</label><div id="ranks"></div>
+  <button type="button" onclick="addRank()" style="margin-top:6px">Agregar rango</button>
+  <label>Apodos (separados por coma)</label><input id="fNicks" placeholder="Ej: El Eterno, Dios de la Espada">
+  <label>Etiquetas (separadas por coma)</label><input id="fTags">
+  <div class="imgblk"></div>
+  <div class="gal"></div>
+  <div id="rels"></div>
+  <label>Magia: nivel por volumen</label><div id="othersM"></div>
+  <button type="button" onclick="addOther('','','','m')" style="margin-top:6px">Agregar nivel de magia</button>
+  <label>Esgrima: nivel por volumen</label><div id="othersE"></div>
+  <button type="button" onclick="addOther('','','','e')" style="margin-top:6px">Agregar nivel de esgrima</button>
+  <label>Otros (oficios, ojos demoníacos, clasificaciones…): nivel por volumen</label><div id="others"></div>
+  <button type="button" onclick="addOther('','','','o')" style="margin-top:6px">Agregar otro</button>
+  <label>Campos personalizados</label><div id="cfs"></div>
+  <button type="button" onclick="addCF()" style="margin-top:6px">Agregar campo</button>
+  <label>Biografía general (escribe nombres de personajes, lugares, razas… y se enlazan solos)</label><textarea id="fBio" rows="4"></textarea>
+  <label>Biografía por volumen (en la ficha se ve en pestañas)</label><div id="bios"></div>
+  <button type="button" onclick="addBio()" style="margin-top:6px">Agregar volumen</button>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+    <button type="button" onclick="dlg.close()">Cancelar</button><button class="pri">Guardar personaje</button>
+  </div>
+</form>
+</dialog>
+
+<!-- Formulario de lugar / rama / raza / idioma / grupo / otro -->
+<!-- Conexión con GitHub -->
+<dialog id="dlg3">
+<form onsubmit="ghConnect(event)">
+  <h2>Guardar la wiki en GitHub</h2>
+  <p class="mut" style="margin-top:6px">Tus datos se guardan como un archivo (<b>data.json</b>) dentro de un repositorio tuyo, y desde aquí puedes editar y se guarda solo. Necesitas un <b>token</b> personal creado solo para ese repositorio, con el permiso <b>Contents: Read and write</b>.</p>
+  <div class="g2"><div><label>Usuario u organización</label><input id="ghOwner" autocomplete="off"></div><div><label>Repositorio</label><input id="ghRepo" autocomplete="off"></div>
+  <div><label>Rama</label><input id="ghBranch" value="main"></div><div><label>Archivo de datos</label><input id="ghPath" value="data.json"></div></div>
+  <label>Token de acceso</label><input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…">
+  <label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="ghRemember" checked style="width:auto"> Recordar en este dispositivo (si no, se pide cada vez)</label>
+  <p class="mut" id="ghMsg" role="status" style="min-height:1.4em"></p>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap">
+    <button type="button" id="ghOff" onclick="ghDisconnect()" class="del" style="margin-right:auto;display:none">Desconectar</button>
+    <button type="button" onclick="dlg3.close()">Cerrar</button><button class="pri">Conectar</button>
+  </div>
+</form>
+</dialog>
+
+<dialog id="dlg2">
+<form onsubmit="saveE(event)">
+  <h2 id="f2title"></h2>
+  <label>Nombre *</label><input id="eName" required>
+  <div id="eExtra"></div>
+  <div class="imgblk"></div>
+  <div id="eBoxes"></div>
+  <label>Descripción (escribe nombres y se enlazan solos)</label><textarea id="eDesc" rows="4"></textarea>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+    <button type="button" onclick="dlg2.close()">Cancelar</button><button class="pri" id="eSave">Guardar</button>
+  </div>
+</form>
+</dialog>
+
+<datalist id="dl-c"></datalist><datalist id="dl-l"></datalist><datalist id="dl-r"></datalist><datalist id="dl-z"></datalist><datalist id="dl-i"></datalist><datalist id="dl-of"></datalist><datalist id="dl-rk"><option value="F"><option value="E"><option value="D"><option value="C"><option value="B"><option value="A"><option value="S"></datalist><datalist id="dl-n"></datalist>
+<datalist id="dl-tm"><option value="Bestia"><option value="Dragón"><option value="Insecto"><option value="Planta"><option value="Espíritu"><option value="Muerto viviente"></datalist>
+<datalist id="dl-t"><option value="País"><option value="Región"><option value="Ciudad"><option value="Aldea"><option value="Academia"><option value="Bosque"><option value="Mazmorra"><option value="Continente"></datalist>
+<datalist id="dl-to"><option value="Magia"><option value="Esgrima"><option value="Estilo de esgrima"><option value="Oficio"><option value="Organización"><option value="Clasificación"><option value="Ojos demoníacos"><option value="Habilidad"><option value="Técnica"><option value="Objeto"></datalist>
+<datalist id="dl-rol"><option value="Tanque"><option value="Tanque secundario"><option value="Atacante"><option value="Sanador/a"><option value="Apoyo"></datalist>
+
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg'),dlg2=$('#dlg2'),dlg3=$('#dlg3');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const REL={parents:'Padres',siblings:'Hermanos',partners:'Parejas',children:'Hijos'};
+const INV={parents:'children',children:'parents',siblings:'siblings',partners:'partners'};
+const CKEYS=['parents','siblings','partners','children','branches','races','languages','places'];
+const LBL={...REL,branches:'Ramas familiares',races:'Razas',languages:'Idiomas que habla',monsters:'Monstruos relacionados',places:'Lugares relacionados'};
+const SRC={parents:'c',siblings:'c',partners:'c',children:'c',members:'c',branches:'r',places:'l',races:'z',languages:'i',monsters:'n'};
+/* Secciones tipo ficha: l=lugares, r=ramas, z=razas, i=idiomas, g=grupos, o=otros (con niveles) */
+const ENT={
+ l:{n:'Lugares',h:'lugares',key:'places',db:'places',nw:'Nuevo lugar',ed:'Editar lugar',sv:'Guardar lugar',par:'Ubicado en',kids:'Lugares dentro',mem:'Personajes relacionados',type:'dl-t',vacio:'Todavía no hay lugares. Crea el primero con «Nuevo lugar».'},
+ r:{n:'Ramas familiares',h:'ramas',key:'branches',db:'branches',nw:'Nueva rama familiar',ed:'Editar rama familiar',sv:'Guardar rama',par:'Rama madre (opcional)',kids:'Subramas',mem:'Miembros',vacio:'Todavía no hay ramas familiares. Crea la primera con «Nueva rama familiar».'},
+ z:{n:'Razas',h:'razas',key:'races',db:'races',nw:'Nueva raza',ed:'Editar raza',sv:'Guardar raza',par:'Raza madre (opcional)',kids:'Subrazas',mem:'Personajes',vacio:'Todavía no hay razas. Crea la primera con «Nueva raza».'},
+ i:{n:'Idiomas',h:'idiomas',key:'languages',db:'languages',nw:'Nuevo idioma',ed:'Editar idioma',sv:'Guardar idioma',par:'Dialecto de (opcional)',kids:'Dialectos',mem:'Hablantes',vacio:'Todavía no hay idiomas. Crea el primero con «Nuevo idioma».'},
+ g:{n:'Grupos',h:'grupos',db:'groups',nw:'Nuevo grupo',ed:'Editar grupo',sv:'Guardar grupo',par:'Grupo mayor (opcional)',kids:'Subgrupos',mem:'Integrantes',vacio:'Todavía no hay grupos. Crea el primero con «Nuevo grupo».'},
+ n:{n:'Monstruos',h:'monstruos',key:'monsters',db:'monsters',nw:'Nuevo monstruo',ed:'Editar monstruo',sv:'Guardar monstruo',par:'Especie o familia mayor (opcional)',kids:'Variantes',mem:'Personajes relacionados',type:'dl-tm',vacio:'Todavía no hay monstruos. Crea el primero con «Nuevo monstruo».'},
+ o:{n:'Otros',h:'otros',db:'others',nw:'Nuevo elemento',ed:'Editar elemento',sv:'Guardar elemento',par:'Pertenece a (opcional)',kids:'Contiene',mem:'Personajes con este elemento',type:'dl-to',vacio:'Todavía no hay elementos. Crea el primero con «Nuevo elemento» (tipos de magia, estilos de esgrima, oficios…).'}
+};
+const KH=Object.fromEntries(Object.entries(ENT).map(([k,v])=>[v.h,k]));KH.magia='m';KH.esgrima='e';
+const KDB=Object.fromEntries(Object.entries(ENT).map(([k,v])=>[k,v.db]));
+const SEXO={masculino:'Masculino',femenino:'Femenino',desconocido:'Desconocido'};
+const MUNDO={japon:'Japón','seis-caras':'Mundo de las Seis Caras',ambos:'Ambos mundos'};
+const GLIFO={masculino:'♂',femenino:'♀'};
+const cruz=c=>c.status==='fallecido'?`<span class="cruz" title="Fallecido">&#x271D;&#xFE0E;</span>`:'';
+const sx=c=>GLIFO[c.sex]?`<span class="sx ${c.sex==='femenino'?'f':'m'}" title="${SEXO[c.sex]}">${GLIFO[c.sex]}</span>`:'';
+const byName=(a,b)=>a.name.localeCompare(b.name);
+const ORD={az:'Orden A–Z',new:'Más recientes primero',old:'Más antiguos primero'};let ordF='az';
+const vn=t=>{const m=String(t||'').match(/\d+/);return m?+m[0]:1e9};
+const grRank=g=>{const a=[...(g.ranks||[])].sort((x,y)=>vn(x.v)-vn(y.v));return a.length?a[a.length-1].r:''};
+const fixG=g=>{if(g.ranks===undefined)g.ranks=g.rank?[{v:'',r:g.rank}]:[];delete g.rank;g.members=g.members||[];return g};
+const sortBy=a=>[...a].sort(ordF==='new'?(x,y)=>(y.createdAt||0)-(x.createdAt||0):ordF==='old'?(x,y)=>(x.createdAt||0)-(y.createdAt||0):byName);
+const ordSel=fn=>`<select onchange="ordF=this.value;${fn}" aria-label="Ordenar por">${Object.entries(ORD).map(([k,v])=>`<option value="${k}" ${k==ordF?'selected':''}>${v}</option>`).join('')}</select>`;
+
+/* ---- Almacenamiento (IndexedDB) ---- */
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('wiki_mt',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=no});
+const dbGet=async k=>{try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok()})}catch{}};
+const dbSet=async(k,v)=>{try{const d=await idb();await new Promise(ok=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=ok;t.onerror=ok})}catch{toast('No se pudo guardar en el navegador')}};
+
+/* ---- Datos ---- */
+const DEFW='seis-caras';
+let chars=[],D={l:[],r:[],z:[],i:[],g:[],o:[],n:[]},tagF=new Set,stF='',sxF='',wF=DEFW,rF='',lF='',oF='',aF='',iF='',gF='',kF='',term='',form={},SEC='c';
+const P=(id,name,o)=>({id,name,firstApp:'Volumen 1',firstMention:'',age:'',status:'vivo',tags:[],img:'',imgs:[],bio:'',bios:[],nicks:[],deathVol:'',deathOut:false,custom:[],parents:[],siblings:[],partners:[],children:[],places:[],branches:[],races:[],languages:[],monsters:[],ranks:[],others:[],createdAt:Date.now(),...o});
+const SEXMAP={rudeus:'masculino',paul:'masculino',zenith:'femenino',norn:'femenino',aisha:'femenino',roxy:'femenino',sylphy:'femenino',eris:'femenino',orsted:'masculino',ghislaine:'femenino',lucy:'femenino',lara:'femenino',arus:'masculino'};
+const fix=c=>{
+  if(c.ages===undefined)c.ages=c.age?[{v:'',a:String(c.age)}]:[];delete c.age;
+  if(c.sex===undefined)c.sex=SEXMAP[c.id]||'desconocido';
+  if(c.world===undefined)c.world='';if(c.firstMention===undefined)c.firstMention='';
+  ['places','branches','races','languages','monsters','others','tags','custom','ages','ranks','imgs','bios','nicks'].forEach(k=>c[k]=c[k]||[]);c.pinned=!!c.pinned;c.deathVol=c.deathVol||'';c.deathOut=!!c.deathOut;return c};
+const SEED=()=>{const c=[
+P('rudeus','Rudeus Greyrat',{age:'34 años al reencarnar',tags:['Familia Greyrat','Protagonista','Mago'],parents:['paul','zenith'],siblings:['norn','aisha'],partners:['roxy','sylphy','eris'],children:['lucy','lara','arus'],bio:'Hombre que murió sin lograr nada y reencarna en un mundo de espada y magia, decidido a no repetir sus errores. Su maestra de magia fue Roxy Migurdia.',custom:[{l:'Habilidad',v:'Magia sin cántico'}]}),
+P('paul','Paul Greyrat',{tags:['Familia Greyrat','Espadachín'],status:'fallecido',bio:'Padre de Rudeus y Norn, aventurero y espadachín.'}),
+P('zenith','Zenith Greyrat',{tags:['Familia Greyrat','Sanadora'],bio:'Madre de Rudeus y Norn.'}),
+P('norn','Norn Greyrat',{tags:['Familia Greyrat'],bio:'Hermana menor de Rudeus.'}),
+P('aisha','Aisha Greyrat',{tags:['Familia Greyrat'],bio:'Media hermana de Rudeus, hija de Lilia.'}),
+P('roxy','Roxy Migurdia',{tags:['Migurdo','Maga'],bio:'Maestra de magia de Rudeus y luego su esposa.'}),
+P('sylphy','Sylphiette',{tags:['Semielfa','Maga'],bio:'Amiga de la infancia de Rudeus y luego su esposa.'}),
+P('eris','Eris Boreas Greyrat',{tags:['Casa Boreas','Espadachina'],bio:'Pupila de Ghislaine y esposa de Rudeus.'}),
+P('orsted','Orsted',{tags:['Dios Dragón'],bio:'Figura poderosa que se cruza con el destino de Rudeus.'}),
+P('ghislaine','Ghislaine Dedoldia',{tags:['Raza bestial','Espadachina'],bio:'Espadachina que entrena a Eris.'}),
+P('lucy','Lucy Greyrat',{tags:['Familia Greyrat'],age:'Hija de Rudeus y Roxy',firstApp:'Etapa adulta'}),
+P('lara','Lara Greyrat',{tags:['Familia Greyrat'],age:'Hija de Rudeus y Sylphy',firstApp:'Etapa adulta'}),
+P('arus','Arus Greyrat',{tags:['Familia Greyrat'],age:'Hijo de Rudeus y Eris',firstApp:'Etapa adulta'})];
+c.forEach(sync.bind(null,c));return c};
+const LUG=[
+{id:'lbuena',name:'Aldea Buena',type:'Aldea',desc:'Aldea donde crece Rudeus y donde conoce a Roxy y a Sylphiette.',members:['rudeus','paul','zenith','norn','aisha','roxy','sylphy']},
+{id:'lsharia',name:'Sharia',type:'Ciudad',desc:'Ciudad de la Universidad de Magia de Ranoa.',members:['rudeus','norn','sylphy']}];
+const RAM=[
+{id:'rgreyrat',name:'Familia Greyrat',desc:'Familia de Paul y Zenith y sus descendientes.',members:['rudeus','paul','zenith','norn','aisha','lucy','lara','arus']},
+{id:'rboreas',name:'Casa Boreas',desc:'Casa noble a la que pertenece Eris.',members:['eris']}];
+function sync(list,c){for(const k in INV)for(const o of list){if(o===c)continue;const a=o[INV[k]]=o[INV[k]]||[],has=a.includes(c.id),want=(c[k]||[]).includes(o.id);if(want&&!has)a.push(c.id);if(!want&&has)a.splice(a.indexOf(c.id),1)}}
+function seedE(src,key){return src.map(s=>{chars.forEach(c=>{if(s.members.includes(c.id)&&!c[key].includes(s.id))c[key].push(s.id)});return{id:s.id,name:s.name,type:s.type||'',parent:'',img:'',desc:s.desc,createdAt:Date.now()}})}
+const NIV=['Principiante','Intermedio','Avanzado','Santo','Real','Imperial','Divino'];
+const mkO=(id,name,type,parent,desc,levels)=>({id,name,type,parent,img:'',desc,levels:levels||[],createdAt:Date.now()});
+const seedO=()=>[
+mkO('omagia','Magia','Magia','','Los hechizos se dividen en siete niveles de dificultad.',NIV),
+mkO('oesgrima','Esgrima','Esgrima','','En este mundo existen tres escuelas básicas de esgrima. Igual que la magia, se divide en siete niveles de habilidad. La palabra «Dios» en el nombre de cada estilo viene del epíteto de su fundador: la primera Escuela del Dios del Agua, por ejemplo, podía usar hechizos de agua de nivel Divino. Tener rango Divino en espada y en magia crea un guerrero obscenamente poderoso.',NIV),
+mkO('oespada','Estilo del Dios de la Espada','Estilo de esgrima','oesgrima','Estilo ofensivo: la mejor defensa es un buen ataque. Se basa en movimientos de alta velocidad para golpear primero y, idealmente, terminar la pelea de un solo golpe. Lo más parecido en el mundo anterior sería el Satsuma Jigen-ryu.'),
+mkO('oagua','Estilo del Dios del Agua','Estilo de esgrima','oesgrima','Estilo defensivo, opuesto al de la Espada: se protege de los ataques para contraatacar. Un verdadero maestro puede devolver cualquier ataque, incluso proyectiles y magia. Es el estilo elegido por guardias reales y nobles.'),
+mkO('onorte','Estilo del Dios del Norte','Estilo de esgrima','oesgrima','Más una técnica de lucha que una estrategia general: permite adaptarse al instante a cada situación, con trucos sucios y jugarretas astutas. Enseña a tratar heridas y a pelear con postura imperfecta; es la escuela preferida de aventureros y mercenarios.')];
+const seedOficios=()=>[
+mkO('ooficios','Oficios','Oficio','','Cada quien es libre de llamarse como quiera, sin importar su profesión. Estos son los oficios más comunes entre aventureros.'),
+mkO('oespadachin','Espadachín','Oficio','ooficios','Quien usa espada y uno de los tres estilos principales de esgrima.'),
+mkO('oguerrero','Guerrero','Oficio','ooficios','Quien usa un estilo distinto pero aun así usa espada, o quien usa uno de los tres estilos principales sin usar espada.'),
+mkO('ocaballero','Caballero','Oficio','ooficios','Los caballeros son nombrados por el rey o por los señores feudales. Se les educa en lectura y aritmética, y algunos pueden usar magia simple. Como muchos son nobles, también están llenos de orgullo.'),
+mkO('oladron','Ladrón','Oficio','ooficios','Término general para quien hace trabajos extraños: abrir cerrojos, detectar trampas, armar tiendas y tratar con comerciantes. Se reserva para alguien que lee bien, tiene una mente aguda y es ágil; la mayoría viene de familias de negocios.'),
+mkO('omago','Mago','Oficio','ooficios','Algunas personas que pueden usar magia ofensiva se hacen llamar así.')];
+const seedGremio=()=>[
+mkO('ogremio','Gremio de Aventureros','Organización','',`Registrarse da acceso a sus servicios en cualquiera de sus sucursales repartidas por el mundo: aceptar trabajos, cobrar por completarlos, vender materiales y cambiar monedas.
+
+Registro: toda la información queda solo en la Tarjeta de Aventurero, de la que cada quien es responsable. Si se pierde o se destruye se emite una nueva, pero el rango vuelve a F y se cobra una tarifa que depende de la región.
+
+Salir del gremio: se puede en cualquier sucursal. Se permite volver a registrarse más tarde, pero el rango se reinicia en F.
+
+Conductas prohibidas: violar las leyes locales; dañar gravemente la reputación del gremio; estorbar el trabajo de otros aventureros; comprar o vender trabajos del gremio. Romper estas reglas implica una multa y perder la condición de aventurero.
+
+Violación de contrato: quien no completa un trabajo que tomó paga como penalidad una quinta parte de la recompensa, dentro de un año. Si no paga en ese plazo, pierde su posición.
+
+Rangos: siete categorías según experiencia y habilidad, del F al S. Por regla general solo se pueden tomar trabajos dentro de un rango de diferencia del propio.
+
+Promoción y degradación: al completar cierto número de trabajos (según el rango actual) se puede ascender, y se puede rechazar el ascenso. Fallar varios trabajos seguidos puede causar una degradación.
+
+Deberes: si las autoridades locales piden ayuda ante un ataque de monstruos u otra crisis, todos los aventureros están obligados a ayudar, y en emergencias deben obedecer al gremio local.`,['F','E','D','C','B','A','S']),
+mkO('ogrupos','Sistema de grupos del gremio','Organización','ogremio',`• Un grupo puede tener como máximo siete miembros.
+• Solo pueden unirse aventureros dentro de un rango de diferencia del líder.
+• El rango del grupo es el promedio de los rangos de sus miembros.
+• Para ascender de rango, todos los miembros reciben crédito por los trabajos hechos como grupo.
+• Cada miembro puede seguir tomando trabajos por su cuenta.
+• Para unirse se necesita la aprobación del líder y del gremio; para salir, solo la del gremio.
+• El líder puede expulsar a cualquier miembro.
+• Si el líder muere, el grupo se disuelve automáticamente.
+• Dos o más grupos pueden unirse para formar un clan. Los clanes de alto rendimiento pueden recibir recompensas especiales del gremio.`)];
+const seedDeadEnd=()=>{const r=chars.find(c=>c.name==='Rudeus Greyrat');return{id:'gdeadend',name:'Dead End',type:'',parent:'',img:'',ranks:[{v:'',r:'F'}],createdAt:Date.now(),desc:'Grupo de aventureros del protagonista en el gremio. La «F» probablemente era su rango.',members:[{c:r?.id||'',name:r?'':'Rudeus Greyrat',oficio:'Mago',rol:''}]}};
+const seedOjos7=()=>{const E='Ojos demoníacos';return[
+mkO('ojosdem','Ojos demoníacos','Habilidad','',`Ojos con habilidades especiales, según los explica Kishirika. Lo habitual es tener uno solo y cubrirlo con un parche; con dos ojos demoníacos ni siquiera se podría ver. Solo quien vive varios cientos de años podría controlar dos a la vez, y un niño perdería la cordura al intentarlo. Ghislaine usa parche no porque haya perdido un ojo, sino porque tiene un ojo demoníaco.`),
+mkO('ojo-poder','Ojos de Poder Mágico',E,'ojosdem','Permiten ver el flujo de poder mágico. Son los más comunes: una de cada diez mil personas tiene uno.'),
+mkO('ojo-ident','Ojos de Identificación',E,'ojosdem','Permiten identificar objetos y sus detalles, pero solo muestran lo que sabe su dueño; lo que este desconoce aparece como «desconocido». Funcionan como un diccionario.'),
+mkO('ojo-rayosx','Ojos de Visión de Rayos-X',E,'ojosdem','Ven a través de objetos como las paredes. No ven a través de seres vivos ni de lugares con una gran concentración de poder mágico.'),
+mkO('ojo-distante','Ojos de Visión Distante',E,'ojosdem','Permiten ver cosas a gran distancia, aunque es difícil enfocar. No se puede influir en lo que se ve, por eso no se los recomiendan.'),
+mkO('ojo-premonicion','Ojos de la Premonición',E,'ojosdem','Permiten ver lo que ocurrirá momentos antes de que pase. Son difíciles de usar, pero Kishirika los recomienda.'),
+mkO('ojo-absorcion','Ojos de Absorción',E,'ojosdem','Absorben poder mágico, incluido el que uno mismo usa, por lo que no se recomiendan.'),
+mkO('osiete','Siete Grandes Poderes','Clasificación','',`Los siete guerreros más fuertes del mundo. El término lo inventó el Dios de la Técnica al terminar la segunda Gran Guerra entre Humanos y Demonios; en ese entonces él era una de las personas más fuertes, y se eligieron siete (él incluido). Un monumento inmortaliza sus nombres: cada símbolo señala a uno de los siete actuales, y se dice que se actualiza solo mediante magia, sin que se sepa cómo.
+
+Clasificación actual: 1 Dios de la Técnica, 2 Dios Dragón, 3 Dios de la Lucha, 4 Dios Demonio, 5 Dios de la Muerte, 6 Dios de la Espada, 7 Dios del Norte.
+
+El título fue muy conocido hasta la Guerra de Laplace, que lo cambió todo: salvo el Dios de la Técnica, todos participaron; tres fueron asesinados, uno desapareció y otro fue sellado, y solo el Dios Dragón salió ileso. Con los siglos, los puestos más bajos fueron ocupando el lugar de los más fuertes y el título dejó de usarse.
+
+Paradero de los cuatro de arriba: Dios de la Técnica, desaparecido. Dios Dragón, desaparecido. Dios de la Lucha, desaparecido. Dios Demonio, sellado (no fue retirado de la clasificación porque no estaba muerto).
+
+Se dice que la lista se creó para encontrar a quienes pudieran derrotarlos, pero no se sabe con certeza. Hace cuatrocientos años ya se dudaba de que el Dios de la Técnica hubiera existido.`,['Número Siete – Dios del Norte','Número Seis – Dios de la Espada','Número Cinco – Dios de la Muerte','Número Cuatro – Dios Demonio','Número Tres – Dios de la Lucha','Número Dos – Dios Dragón','Número Uno – Dios de la Técnica'])]};
+const seedI=()=>{const t=Date.now(),pl=n=>D.l.find(x=>x.name===n)?.id,L=(id,name,desc,places,parent)=>({id,name,type:'',parent:parent||'',img:'',desc,places:places.filter(Boolean),createdAt:t});return[
+L('ihumana','Lengua Humana','Usada en el Continente Central. Es la única que no lleva el nombre de un dios. Quienes la hablan en el Continente Central se dividen en tres regiones (norte, oeste y sur), con diferencias menores entre sí, algo parecido al inglés americano y el británico. También se habla en el sur del Continente de Millis.',[pl('Continente Central')]),
+L('ihnorte','Dialecto del norte','Dialecto de la lengua Humana de la región norte del Continente Central.',[],'ihumana'),
+L('ihoeste','Dialecto occidental','Dialecto de la región occidental. Es mutuamente entendible con el del norte, pero en otras regiones era mejor no usarlo: se pensaba que los hombres del oeste eran adinerados, y el dinero atraía atención indeseada.',[],'ihumana'),
+L('ihsur','Dialecto del sur','Dialecto de la lengua Humana de la región sur del Continente Central.',[],'ihumana'),
+L('ibestia','Lengua del Dios Bestia','Usada en la parte norte del Continente de Millis.',[pl('Continente de Millis')]),
+L('ilucha','Lengua del Dios de la Lucha','Usada en el Continente Begaritt.',[pl('Continente Begaritt')]),
+L('icelestial','Lengua del Dios Celestial','Usada en el Continente Divino.',[pl('Continente Divino')]),
+L('idemonio','Lengua del Dios Demonio','Usada en el Continente Demoniaco.',[pl('Continente Demoniaco')]),
+L('imar','Lengua del Dios del Mar','Usada a través de los mares, donde vive la gente del océano.',[])]};
+const seedG=()=>{const id=n=>chars.find(c=>c.name===n)?.id||'',m=(n,nm,oficio,rol)=>({c:id(n),name:id(n)?'':nm,oficio,rol});return[{id:'gseis',name:'Grupo de seis personas',type:'',parent:'',img:'',createdAt:Date.now(),
+desc:'Probable composición del grupo si se separa por oficio. Aunque Ghislaine solo era Santa de la Espada en ese entonces, su poder de ataque debía ser muy alto. Un grupo balanceado.',
+members:[m('','Persona desconocida','Guerrera','Tanque'),m('Paul Greyrat','','Espadachín','Tanque secundario y atacante'),m('Ghislaine Dedoldia','','Espadachina','Atacante'),m('','Persona desconocida','Mago','Atacante'),m('Zenith Greyrat','','Sacerdotisa','Sanadora'),m('','Persona desconocida','Ladrón','')]}]};
+
+const byId=id=>chars.find(c=>c.id===id);
+const getE=(k,id)=>D[k].find(x=>x.id===id);
+const pack=()=>({chars,...Object.fromEntries(Object.entries(KDB).map(([k,n])=>[n,D[k]]))});
+let MODE='local',CAN_EDIT=true,FLAGS={},GH=null,SHA=null,dirty=false,saving=false,saveT=null,ghErr='';
+const RO='Modo solo lectura: conecta con GitHub (botón de arriba) para poder editar.';
+const dataObj=()=>({version:5,meta:{flags:FLAGS,ignorados:[...IGN]},...pack()});
+const persist=async()=>{
+  if(MODE==='readonly')return;
+  if(MODE==='cloud'){markDirty();return}
+  await Promise.all([dbSet('chars',chars),...Object.entries(KDB).map(([k,n])=>dbSet(n,D[k])),dbSet('flags',FLAGS),dbSet('ignorados',[...IGN])]);
+};
+const snap=()=>dbSet('backup',JSON.stringify(pack()));
+const mname=m=>m.c?(byId(m.c)?.name||m.name||'(personaje eliminado)'):(m.name||'');
+const groupsOf=c=>D.g.filter(g=>(g.members||[]).some(m=>m.c===c.id));
+const memOf=(k,o)=>k==='o'?chars.filter(c=>c.others.some(x=>x.id===o.id)):k==='g'?chars.filter(c=>(o.members||[]).some(m=>m.c===c.id)):chars.filter(c=>c[ENT[k].key].includes(o.id));
+const skillTxt=es=>es.map(y=>y.v?` · ${esc(y.v)}: ${esc(y.lv||'sin nivel')}`:y.lv?` · ${esc(y.lv)}`:'').join('');
+/* Parentescos calculados */
+const rf=(c,k)=>(c[k]||[]).map(byId).filter(Boolean);
+const uniq=a=>[...new Map(a.map(x=>[x.id,x])).values()];
+const sibsOf=c=>uniq([...rf(c,'siblings'),...chars.filter(x=>x!==c&&x.parents.some(p=>c.parents.includes(p)))]);
+function famDer(c){const par=rf(c,'parents'),kids=rf(c,'children'),sib=sibsOf(c),no=new Set([c.id,...par.map(x=>x.id),...kids.map(x=>x.id),...sib.map(x=>x.id)]),ok=a=>uniq(a).filter(x=>!no.has(x.id));
+  const tios=ok(par.flatMap(p=>sibsOf(p)));
+  return{abuelos:ok(par.flatMap(p=>rf(p,'parents'))),tios,primos:ok(tios.flatMap(t=>rf(t,'children'))),sobrinos:ok(sib.flatMap(x=>rf(x,'children'))),nietos:ok(kids.flatMap(k=>rf(k,'children')))}}
+const medio=(c,o)=>{if(c.parents.length<2||o.parents.length<2)return'';const sh=c.parents.filter(p=>o.parents.includes(p)).length;return sh>0&&sh<Math.max(c.parents.length,o.parents.length)?` <span class="mut">· ${o.sex==='femenino'?'media hermana':'medio hermano'}</span>`:''};
+const lvls=o=>{const seen=new Set;let x=o;while(x&&!seen.has(x.id)){seen.add(x.id);if(x.levels&&x.levels.length)return x.levels;x=D.o.find(y=>y.id===x.parent)}return[]};
+
+/* ---- Buscador global ---- */
+const fold=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function busqView(){
+  const q=fold(term.trim());
+  if(!q){$('#app').innerHTML='<p class="mut">Escribe en el buscador para buscar en personajes, lugares, razas, monstruos, ramas, grupos, magia, esgrima, otros e idiomas a la vez.</p>';return}
+  const snip=t=>{const i=fold(t).indexOf(q);if(i<0)return'';const a=Math.max(0,i-30),b=Math.min(t.length,i+q.length+50);return(a>0?'…':'')+t.slice(a,b).replace(/\s+/g,' ')+(b<t.length?'…':'')};
+  const test=(o,parts)=>{if(fold(o.name).includes(q))return{s:0,sub:''};for(const p of parts)if(p&&fold(p).includes(q))return{s:1,sub:snip(p)};return null};
+  const G=[['Personajes',[]],['Lugares',[]],['Razas',[]],['Monstruos',[]],['Ramas familiares',[]],['Grupos',[]],['Magia',[]],['Esgrima',[]],['Otros',[]],['Idiomas',[]]],gi=n=>G.find(x=>x[0]===n)[1];
+  chars.forEach(c=>{const r=test(c,[...c.nicks.map(n=>'Apodo: '+n),c.bio,...c.bios.map(b=>b.v+': '+b.t),c.deathOut?'Murió fuera de la obra':c.deathVol?'Murió en '+c.deathVol:'',c.tags.join(', '),c.firstApp,c.firstMention,c.ages.map(a=>a.v+' '+a.a).join(', '),c.ranks.map(x=>x.v+' '+x.r+' '+x.p).join(', '),c.custom.map(f=>f.l+': '+f.v).join(', '),MUNDO[c.world],SEXO[c.sex]]);if(r)gi('Personajes').push({...r,k:'p',o:c})});
+  const lab={l:'Lugares',r:'Ramas familiares',z:'Razas',n:'Monstruos',g:'Grupos',i:'Idiomas'};
+  Object.keys(lab).concat('o').forEach(k=>D[k].forEach(o=>{const r=test(o,[o.type,o.rank,o.desc,(o.levels||[]).join(', '),...(k==='g'?(o.members||[]).map(m=>mname(m)+' '+m.oficio+' '+m.rol):[])]);if(r)gi(k==='o'?{m:'Magia',e:'Esgrima',o:'Otros'}[catOf(o)]:lab[k]).push({...r,k,o})}));
+  const tot=G.reduce((a,g)=>a+g[1].length,0);
+  $('#app').innerHTML=`<div class="bar"><h2 style="font-size:24px;margin-right:8px">Resultados</h2><span class="mut">${tot} para «${esc(term.trim())}»</span></div>`+
+   (tot?G.filter(g=>g[1].length).map(([n,a])=>{a.sort((x,y)=>x.s-y.s||byName(x.o,y.o));return `<div class="sec"><h3>${n} <span class="mut">(${a.length})</span></h3>${a.slice(0,40).map(x=>`<div class="mrow"><a class="rel res" href="#/${x.k}/${x.o.id}">${x.k==='p'?sx(x.o):''}${esc(x.o.name)}${x.k==='p'?cruz(x.o):''}</a><span class="mut">${esc(x.sub||(x.o.type||''))}</span></div>`).join('')}${a.length>40?`<p class="mut">…y ${a.length-40} más. Afina la búsqueda.</p>`:''}</div>`}).join(''):'<p class="mut">No hay nada que coincida. La búsqueda ignora mayúsculas y tildes; prueba con otra palabra.</p>');
+}
+
+/* ---- Panel de pendientes ---- */
+let IGN=new Set,OPEN=new Set,showIgn=false;
+const FRAG=/encrypted-tbn|gstatic\.com\/images|pinimg\.com/i;
+const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const STOP=new Set(['de','del','la','el','los','las','y']);
+const toks=t=>norm(t).split(' ').filter(x=>x&&!STOP.has(x));
+function pendientes(){
+  const out=[],P=(k,o,extra='')=>({k,id:o.id,name:o.name+extra});
+  const add=(g,id,t,items)=>{const key=i=>id+'|'+i.k+i.id;out.push({g,id,t,items:items.filter(i=>!IGN.has(key(i))),ign:items.filter(i=>IGN.has(key(i)))})};
+  const cs=f=>chars.filter(f).map(c=>P('p',c));
+  const G='Personajes';
+  add(G,'p-img','Sin imagen',cs(c=>!c.img));
+  add(G,'p-bio','Sin biografía',cs(c=>!(c.bio||'').trim()&&!c.bios.some(b=>b.t.trim())));
+  add(G,'p-muerte','Fallecido sin volumen de muerte (ni marcado fuera de la obra)',cs(c=>c.status==='fallecido'&&!c.deathVol&&!c.deathOut));
+  add(G,'p-raza','Sin raza',cs(c=>!c.races.length));
+  add(G,'p-lugar','Sin lugar asociado',cs(c=>!c.places.length));
+  add(G,'p-sexo','Sexo sin definir',cs(c=>c.sex==='desconocido'));
+  add(G,'p-mundo','Sin mundo',cs(c=>!c.world));
+  add(G,'p-app','Sin primera aparición ni mención',cs(c=>!c.firstApp&&!c.firstMention));
+  add(G,'p-ovol','Magia, esgrima u oficios sin volumen',cs(c=>c.others.some(x=>!x.v)));
+  add(G,'p-onivel','Magia o esgrima sin nivel',cs(c=>c.others.some(x=>{const o=getE('o',x.id);return o&&!x.lv&&lvls(o).length})));
+  add(G,'p-rvol','Rango de aventurero sin volumen',cs(c=>c.ranks.some(x=>!x.v)));
+  add(G,'p-punto','Nombre que termina en punto',cs(c=>/[.]\s*$/.test(c.name)));
+  const nom={l:'Lugares',r:'Ramas familiares',z:'Razas',n:'Monstruos',g:'Grupos',i:'Idiomas',o:'Otros (magia, esgrima, oficios…)'};
+  const ents=(k,f)=>D[k].filter(f).map(o=>P(k,o));
+  add(nom.l,'l-tipo','Sin tipo',ents('l',o=>!o.type));
+  add(nom.l,'l-sup','Sin lugar superior',ents('l',o=>!o.parent));
+  add(nom.l,'l-desc','Sin descripción',ents('l',o=>!(o.desc||'').trim()));
+  add(nom.l,'l-pj','Sin personajes asociados',ents('l',o=>!memOf('l',o).length));
+  add(nom.l,'l-img','Sin imagen',ents('l',o=>!o.img));
+  add(nom.r,'r-mem','Sin miembros',ents('r',o=>!memOf('r',o).length));
+  add(nom.r,'r-desc','Sin descripción',ents('r',o=>!(o.desc||'').trim()));
+  add(nom.z,'z-pj','Sin personajes asociados',ents('z',o=>!memOf('z',o).length));
+  add(nom.z,'z-desc','Sin descripción',ents('z',o=>!(o.desc||'').trim()));
+  add(nom.z,'z-img','Sin imagen',ents('z',o=>!o.img));
+  add(nom.n,'n-tipo','Sin tipo',ents('n',o=>!o.type));
+  add(nom.n,'n-hab','Sin hábitat',ents('n',o=>!(o.places||[]).length));
+  add(nom.n,'n-rank','Sin rango de peligro',ents('n',o=>!o.rank));
+  add(nom.n,'n-desc','Sin descripción',ents('n',o=>!(o.desc||'').trim()));
+  add(nom.n,'n-img','Sin imagen',ents('n',o=>!o.img));
+  add(nom.g,'g-rank','Sin rango',ents('g',o=>!(o.ranks||[]).length));
+  add(nom.g,'g-rvol','Rango sin volumen',ents('g',o=>(o.ranks||[]).some(x=>!x.v)));
+  add(nom.g,'g-app','Sin primera aparición ni mención',ents('g',o=>!o.firstApp&&!o.firstMention));
+  add(nom.g,'g-desc','Sin descripción',ents('g',o=>!(o.desc||'').trim()));
+  add(nom.i,'i-lugar','Sin lugar donde se habla',ents('i',o=>!(o.places||[]).length));
+  add(nom.i,'i-desc','Sin descripción',ents('i',o=>!(o.desc||'').trim()));
+  add(nom.o,'o-desc','Sin descripción',ents('o',o=>!(o.desc||'').trim()));
+  /* Revisión de datos */
+  const R='Revisión de datos';
+  const fr=[...chars.filter(c=>[c.img,...(c.imgs||[])].some(u=>FRAG.test(u||''))).map(c=>P('p',c)),...Object.keys(nom).flatMap(k=>D[k].filter(o=>FRAG.test(o.img||'')).map(o=>P(k,o)))];
+  add(R,'q-frag','Imagen con enlace que puede dejar de funcionar (miniatura de Google o Pinterest)',fr);
+  const rotas=[],chk=(c,arr,lista,campo)=>(arr||[]).forEach(i=>{if(!lista.some(x=>x.id===i))rotas.push(P('p',c,` → ${campo}`))});
+  chars.forEach(c=>{['parents','siblings','partners','children'].forEach(k=>chk(c,c[k],chars,REL[k].toLowerCase()));chk(c,c.places,D.l,'lugares');chk(c,c.branches,D.r,'ramas');chk(c,c.races,D.z,'razas');chk(c,c.languages,D.i,'idiomas');chk(c,c.monsters,D.n,'monstruos');c.others.forEach(x=>{if(!getE('o',x.id))rotas.push(P('p',c,' → otros'))})});
+  D.g.forEach(g=>(g.members||[]).forEach(m=>{if(m.c&&!byId(m.c))rotas.push(P('g',g,' → integrante'))}));
+  Object.keys(nom).forEach(k=>D[k].forEach(o=>{if(o.parent&&!getE(k,o.parent))rotas.push(P(k,o,' → superior'))}));
+  add(R,'q-rotas','Referencias a algo que ya no existe',rotas);
+  const dup=[];
+  [['p',chars],...Object.keys(nom).map(k=>[k,D[k]])].forEach(([k,arr])=>{const tk=arr.map(o=>toks(o.name));for(let i=0;i<arr.length;i++)for(let j=i+1;j<arr.length;j++){const a=tk[i],b=tk[j];
+    const igual=a.length&&a.join(' ')===b.join(' '),corto=k==='p'&&((a.length===1&&b.length>1&&b[0]===a[0])||(b.length===1&&a.length>1&&a[0]===b[0]));
+    if(igual||corto)dup.push({k,id:arr[i].id+'~'+arr[j].id,name:arr[i].name+' ≈ '+arr[j].name,go:arr[i].id})}});
+  add(R,'q-dup','Posibles duplicados (mismo nombre salvo tildes, artículos o nombre corto)',dup);
+  return out}
+function ign(c,k,undo){if(!CAN_EDIT)return toast(RO);const key=c+'|'+k;undo?IGN.delete(key):IGN.add(key);persist();pendView();navDraw()}
+function resetIgn(){if(!CAN_EDIT)return toast(RO);IGN=new Set;persist();pendView();navDraw()}
+function pendView(){
+  const ch=pendientes(),tot=ch.reduce((a,c)=>a+c.items.length,0),igt=ch.reduce((a,c)=>a+c.ign.length,0);
+  const href=i=>i.k==='p'?`#/p/${i.go||i.id}`:`#/${i.k}/${i.go||i.id}`;
+  const chip=(c,i,u)=>`<span class="rel ${u?'mut':''}"><a href="${href(i)}">${esc(i.name)}</a> <a class="edit" role="button" tabindex="0" title="${u?'Volver a mostrar':'Ignorar este aviso'}" aria-label="${u?'Volver a mostrar':'Ignorar'} ${esc(i.name)}" onclick="ign('${c.id}','${i.k}${i.id}'${u?',1':''})" onkeydown="if(event.key=='Enter')this.click()">${u?'↺':'✕'}</a></span>`;
+  const grupos=[...new Set(ch.map(c=>c.g))];
+  $('#app').innerHTML=`<div class="bar"><h2 style="font-size:24px;margin-right:8px">Pendientes</h2><span class="mut">${tot} por revisar${igt?` · ${igt} ignorados`:''}</span>${igt?`<button onclick="showIgn=!showIgn;pendView()">${showIgn?'Ocultar':'Ver'} ignorados</button><button onclick="resetIgn()">Restablecer ignorados</button>`:''}</div>
+  <p class="mut" style="margin-top:0">Se calcula solo con lo que hay en la wiki. Abre cada lista para ir a la ficha; con ✕ ignoras un aviso que no aplica (por ejemplo, un lugar que no necesita lugar superior).</p>`+
+  grupos.map(g=>{const cs=ch.filter(c=>c.g===g),con=cs.filter(c=>c.items.length||(showIgn&&c.ign.length)),ok=cs.filter(c=>!c.items.length&&!(showIgn&&c.ign.length));
+    return `<div class="sec"><h3>${esc(g)}</h3>${con.map(c=>`<details ${OPEN.has(c.id)?'open':''} ontoggle="this.open?OPEN.add('${c.id}'):OPEN.delete('${c.id}')"><summary style="cursor:pointer">${esc(c.t)} <span class="mut">(${c.items.length})</span></summary><div class="row" style="margin:8px 0 14px">${c.items.map(i=>chip(c,i,0)).join('')}${showIgn?c.ign.map(i=>chip(c,i,1)).join(''):''}</div></details>`).join('')}${ok.length?`<p class="mut">✓ Al día: ${ok.map(c=>esc(c.t.charAt(0).toLowerCase()+c.t.slice(1))).join(' · ')}</p>`:''}</div>`}).join('')}
+
+/* ---- Menciones: un solo regex, sin anidar enlaces ---- */
+function link(text){
+  const map={},add=(k,h)=>{k=k.toLowerCase();if(k&&!map[k])map[k]=h};
+  Object.keys(ENT).forEach(k=>D[k].forEach(x=>add(x.name,`#/${k}/${x.id}`)));
+  chars.forEach(c=>add(c.name,'#/p/'+c.id));
+  chars.forEach(c=>(c.nicks||[]).forEach(n=>{if(n.length>2)add(n,'#/p/'+c.id)}));
+  chars.forEach(c=>{const f=c.name.split(' ')[0];if(f.length>2)add(f,'#/p/'+c.id)});
+  const keys=Object.keys(map).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  const t=esc(text);if(!keys.length)return t;
+  return t.replace(new RegExp(`(?<![\\p{L}])(${keys.join('|')})(?![\\p{L}])`,'giu'),m=>`<a href="${map[m.toLowerCase()]}">${m}</a>`)}
+
+/* ---- Vistas ---- */
+const pic=o=>{const u=o.img||(o.imgs&&o.imgs[0])||'';return u?`<img class="pic" src="${esc(u)}" alt="${esc(o.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="imgFail(this)">`:`<div class="pic" aria-hidden="true">${esc(o.name[0])}</div>`};
+const galPic=c=>{const all=[c.img,...(c.imgs||[])].filter(Boolean);if(all.length<2)return pic(c);return `<img class="pic" id="bigpic" src="${esc(all[0])}" alt="${esc(c.name)}" referrerpolicy="no-referrer" onerror="imgFail(this)"><div class="row" style="margin-top:8px">${all.map((u,i)=>`<img class="th" src="${esc(u)}" alt="Imagen ${i+1} de ${esc(c.name)}" referrerpolicy="no-referrer" loading="lazy" tabindex="0" onclick="const b=document.getElementById('bigpic');if(b&&b.tagName==='IMG')b.src=this.src" onkeydown="if(event.key=='Enter')this.click()" onerror="this.remove()">`).join('')}</div>`};
+function imgFail(i){const d=document.createElement('div');d.className=i.className;d.textContent=(i.alt||'?')[0];d.title='No se pudo cargar la imagen';i.replaceWith(d)}
+const TABS=[['c','#/','Personajes'],['l','#/lugares','Lugares'],['z','#/razas','Razas'],['n','#/monstruos','Monstruos'],['r','#/ramas','Ramas familiares'],['g','#/grupos','Grupos'],['x','#/otros','Otros'],['q','#/pendientes','Pendientes']];
+const tabOf=k=>'meio'.includes(k)?'x':k;
+const NEWL={m:'Nueva magia',e:'Nuevo estilo de esgrima'};
+const CAT={m:'magia',e:'esgrima',o:'otros'};
+const catOf=o=>{const g=t=>/magia/i.test(t)?'m':/esgrima/i.test(t)?'e':'';let x=o,n=0;while(x.parent&&n++<50){const p=D.o.find(y=>y.id===x.parent);if(!p)break;x=p}return g(o.type||'')||g((x.type||'')+' '+x.name)||'o'};
+function navDraw(){const t=tabOf(SEC),np=pendientes().reduce((a,c)=>a+c.items.length,0);
+  $('#nav').innerHTML=TABS.map(([k,h,n])=>`<a href="${h}" class="${t==k?'on':''}" ${t==k?'aria-current="page"':''}>${n}${k==='q'&&np?` <span class="mut">(${np})</span>`:''}</a>`).join('');
+  $('#newBtn').style.display=SEC==='q'||SEC==='s'?'none':'';
+  if(SEC!=='q'&&SEC!=='s')$('#newBtn').textContent=SEC==='c'?'Nuevo personaje':NEWL[SEC]||ENT[SEC].nw}
+function route(){const h=location.hash;let m,o;
+  if(h!=='#/buscar'&&term){term='';$('#q').value=''}
+  if((m=h.match(/^#\/p\/(.+)$/))&&(o=byId(decodeURIComponent(m[1])))){SEC='c';detail(o)}
+  else if((m=h.match(/^#\/([lrzigon])\/(.+)$/))&&(o=getE(m[1],decodeURIComponent(m[2])))){SEC=m[1]==='o'?catOf(o):m[1];detailE(m[1],o)}
+  else if((m=h.match(/^#\/(lugares|ramas|razas|monstruos|idiomas|grupos|otros|magia|esgrima)$/))){SEC=KH[m[1]];listE(SEC)}
+  else if(h==='#/buscar'){SEC='s';busqView()}
+  else if(h==='#/pendientes'){SEC='q';pendView()}
+  else{SEC='c';list()}
+  navDraw();scrollTo(0,0)}
+function pin(id){if(!CAN_EDIT)return toast(RO);const c=byId(id);c.pinned=!c.pinned;persist();toast(c.pinned?'Fijado arriba de la lista':'Ya no está fijado');route()}
+function limpiar(){tagF=new Set;wF=DEFW;stF=sxF=rF=lF=oF=aF=iF=gF=kF='';list()}
+function list(){
+  const tags=[...new Set(chars.flatMap(c=>c.tags))].sort();
+  const t=term.toLowerCase();
+  const sR=rF?descendants(D.z,rF):new Set,sL=lF?descendants(D.l,lF):new Set,sO=oF?descendants(D.o,oF):new Set,sI=iF?descendants(D.i,iF):new Set,sG=gF?descendants(D.g,gF):new Set;
+  const apps=[...new Set(chars.map(c=>c.firstApp).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
+  const optsE=(arr,sel)=>[...arr].sort(byName).map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${esc(x.name)}</option>`).join('');
+  const rks=[...new Set(chars.flatMap(c=>c.ranks.map(x=>x.r)).filter(Boolean))].sort();
+  const act=tagF.size||stF||sxF||(wF!==DEFW)||rF||lF||oF||aF||iF||gF||kF;
+  const res=chars.filter(c=>(!tagF.size||[...tagF].every(x=>c.tags.includes(x)))&&(!stF||c.status===stF)&&(!sxF||c.sex===sxF)&&(!wF||c.world===wF||c.world==='ambos')&&(!aF||c.firstApp===aF)&&(!rF||c.races.some(i=>sR.has(i)))&&(!lF||c.places.some(i=>sL.has(i)))&&(!iF||c.languages.some(i=>sI.has(i)))&&(!kF||c.ranks.some(x=>x.r===kF))&&(!oF||c.others.some(x=>sO.has(x.id)))&&(!gF||D.g.some(g=>sG.has(g.id)&&(g.members||[]).some(m=>m.c===c.id)))&&(!t||[c.name,c.bio,c.firstApp,c.firstMention,c.ages.map(a=>a.v+' '+a.a).join(' '),c.ranks.map(x=>x.v+' '+x.r+' '+x.p).join(' '),c.sex,MUNDO[c.world]||'',c.tags.join(' '),c.custom.map(f=>f.l+' '+f.v).join(' ')].join(' ').toLowerCase().includes(t)));
+  const base0=sortBy(res),sorted=[...base0.filter(c=>c.pinned),...base0.filter(c=>!c.pinned)];
+  const card=c=>`<div class="card" tabindex="0" role="link" onclick="location.hash='#/p/${c.id}'" onkeydown="if(event.key=='Enter')this.click()">${pic(c)}<div class="in"><h3>${sx(c)}${esc(c.name)}${cruz(c)}</h3><div class="mut"><span class="dot ${c.status}"></span>${esc(c.status)} · ${esc(c.firstApp||'')}</div></div></div>`;
+  const sel=(v,lab,all,arr)=>arr.length?`<select onchange="${v}=this.value;list()" aria-label="${lab}"><option value="">${all}</option>${optsE(arr,eval(v))}</select>`:'';
+  $('#app').innerHTML=`<div class="bar"><span class="mut">${res.length} de ${chars.length} personajes</span>
+  <select onchange="stF=this.value;list()" aria-label="Estado"><option value="">Todos los estados</option>${['vivo','fallecido','desconocido'].map(s=>`<option ${s==stF?'selected':''}>${s}</option>`).join('')}</select>
+  <select onchange="wF=this.value;list()" aria-label="Mundo"><option value="">Todos los mundos</option>${Object.entries(MUNDO).filter(([k])=>k!=='ambos').map(([k,v])=>`<option value="${k}" ${k==wF?'selected':''}>${v}</option>`).join('')}</select>
+  ${sel('rF','Raza','Todas las razas',D.z)}${sel('iF','Idioma','Todos los idiomas',D.i)}${sel('lF','Lugar','Todos los lugares',D.l)}${sel('gF','Grupo','Todos los grupos',D.g)}${sel('oF','Magia, esgrima y otros','Toda la magia, esgrima y oficios',D.o)}
+  ${rks.length?`<select onchange="kF=this.value;list()" aria-label="Rango de aventurero"><option value="">Todos los rangos de aventurero</option>${rks.map(r=>`<option value="${esc(r)}" ${r==kF?'selected':''}>Rango ${esc(r)}</option>`).join('')}</select>`:''}
+  ${apps.length>1?`<select onchange="aF=this.value;list()" aria-label="Primera aparición"><option value="">Toda primera aparición</option>${apps.map(a=>`<option ${a==aF?'selected':''}>${esc(a)}</option>`).join('')}</select>`:''}
+  <select onchange="sxF=this.value;list()" aria-label="Sexo"><option value="">Todos los sexos</option>${Object.entries(SEXO).map(([k,v])=>`<option value="${k}" ${k==sxF?'selected':''}>${v}</option>`).join('')}</select>
+  ${ordSel('list()')}${act?'<button onclick="limpiar()">Limpiar filtros</button>':''}</div>
+  <div class="bar">${tags.map(x=>`<button class="chip ${tagF.has(x)?'on':''}" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+  <div class="grid">${sorted.map(card).join('')||'<p class="mut">Ningún personaje coincide. Cambia los filtros o crea uno nuevo.</p>'}</div>`;
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const x=b.dataset.t;tagF.has(x)?tagF.delete(x):tagF.add(x);list()})}
+function bioHtml(c){
+  const pn=[{n:'General',t:c.bio||''},...[...c.bios].sort((a,b)=>vn(a.v)-vn(b.v)).map(b=>({n:b.v||'Sin volumen',t:b.t}))].filter(p=>p.t.trim());
+  if(!pn.length)return '<div class="sec"><h3>Biografía</h3><span class="mut">Sin biografía todavía.</span></div>';
+  const body=p=>`<div style="white-space:pre-wrap;max-width:70ch">${link(p.t)}</div>`;
+  if(pn.length===1)return `<div class="sec"><h3>Biografía${pn[0].n!=='General'?' · '+esc(pn[0].n):''}</h3>${body(pn[0])}</div>`;
+  return `<div class="sec"><h3>Biografía</h3><div class="row" role="tablist" aria-label="Biografía por volumen">${pn.map((p,i)=>`<button type="button" role="tab" id="tab-${i}" class="chip ${i?'':'on'}" aria-selected="${!i}" aria-controls="bio-${i}" onclick="showBio(${i})">${esc(p.n)}</button>`).join('')}</div>${pn.map((p,i)=>`<div id="bio-${i}" role="tabpanel" aria-labelledby="tab-${i}" ${i?'hidden':''} style="margin-top:10px">${body(p)}</div>`).join('')}</div>`}
+function showBio(i){document.querySelectorAll('[role=tab]').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});document.querySelectorAll('[role=tabpanel]').forEach((d,j)=>{d.hidden=j!==i})}
+function detail(c){
+  const rel=Object.entries(REL).map(([k,n])=>(c[k]||[]).length?`<div class="sec"><h3>${n}</h3><div class="row">${c[k].map(i=>byId(i)).filter(Boolean).map(o=>`<a class="rel" href="#/p/${o.id}">${sx(o)}${esc(o.name)}${cruz(o)}${k==='siblings'?medio(c,o):''}</a>`).join('')}</div></div>`:'').join('');
+  const fd=famDer(c),der=[['abuelos','Abuelos'],['tios','Tíos'],['primos','Primos'],['sobrinos','Sobrinos'],['nietos','Nietos']].map(([k,n])=>fd[k].length?`<div class="sec"><h3>${n} <span class="mut">(calculado)</span></h3><div class="row">${fd[k].sort(byName).map(o=>`<a class="rel" href="#/p/${o.id}">${sx(o)}${esc(o.name)}${cruz(o)}</a>`).join('')}</div></div>`:'').join('');
+  const ext=[['branches','Ramas familiares','r'],['races','Razas','z'],['languages','Idiomas','i'],['places','Lugares','l']].map(([k,n,s])=>{const a=c[k].map(i=>getE(s,i)).filter(Boolean);return a.length?`<div class="sec"><h3>${n}</h3><div class="row">${a.map(o=>`<a class="rel" href="#/${s}/${o.id}">${esc(o.name)}</a>`).join('')}</div></div>`:''}).join('');
+  const oth=[...new Set(c.others.map(x=>x.id))].map(id=>({o:getE('o',id),e:c.others.filter(x=>x.id===id)})).filter(x=>x.o);
+  const grp=groupsOf(c).map(g=>({g,ms:g.members.filter(m=>m.c===c.id)}));
+  $('#app').innerHTML=`<p><a href="#/">← Todos los personajes</a></p><div class="page"><div>${galPic(c)}</div><div>
+  <h2 style="font-size:32px">${esc(c.name)}${cruz(c)}</h2>
+  ${c.nicks.length?`<p class="mut" style="margin:-4px 0 8px">También conocido como ${c.nicks.map(esc).join(', ')}</p>`:''}
+  <p class="mut">${sx(c)}${SEXO[c.sex]||'Desconocido'}${c.world?' · '+MUNDO[c.world]:''} · <span class="dot ${c.status}"></span>${esc(c.status)}${c.status==='fallecido'?(c.deathOut?' fuera de la obra':c.deathVol?' en '+esc(c.deathVol):''):''} · Primera aparición: ${esc(c.firstApp||'sin registrar')}${c.firstMention?' · Primera mención: '+esc(c.firstMention):''}</p>
+  <div class="row sec">${c.tags.map(x=>`<a class="chip" href="#/" onclick="tagF=new Set(['${esc(x).replace(/'/g,'')}'])">${esc(x)}</a>`).join('')}</div>
+  ${c.ages.length?`<div class="sec"><h3>Edad por volumen</h3><div class="row">${c.ages.map(a=>`<span class="rel">${a.v?esc(a.v)+': ':''}${esc(a.a)}</span>`).join('')}</div></div>`:''}
+  ${c.ranks.length?`<div class="sec"><h3>Gremio de aventureros</h3><div class="row">${[...c.ranks].sort((a,b)=>vn(a.v)-vn(b.v)).map(x=>`<span class="rel">${x.v?esc(x.v)+': ':''}${x.r?'Rango '+esc(x.r):''}${x.p?(x.r?' · ':'')+esc(x.p):''}</span>`).join('')}</div></div>`:''}
+  ${grp.length?`<div class="sec"><h3>Grupos</h3><div class="row">${grp.map(x=>`<a class="rel" href="#/g/${x.g.id}">${esc(x.g.name)}${grRank(x.g)?' · Rango '+esc(grRank(x.g)):''}${x.ms.map(m=>[m.oficio,m.rol].filter(Boolean).length?' · '+[m.oficio,m.rol].filter(Boolean).map(esc).join(' · '):'').join('')}</a>`).join('')}</div></div>`:''}
+  ${[['m','Magia'],['e','Esgrima'],['o','Otros']].map(([ct,tt])=>{const a=oth.filter(x=>catOf(x.o)===ct);return a.length?`<div class="sec"><h3>${tt}</h3><div class="row">${a.map(x=>`<a class="rel" href="#/o/${x.o.id}">${esc(x.o.name)}${skillTxt(x.e)}</a>`).join('')}</div></div>`:''}).join('')}
+  ${ext}${rel}${der}${c.custom.map(f=>`<div class="sec"><h3>${esc(f.l)}</h3>${link(f.v)}</div>`).join('')}
+  ${bioHtml(c)}
+  <button class="edit" onclick="openForm('${c.id}')">Editar</button> <button class="edit" onclick="pin('${c.id}')">📌 ${c.pinned?'Quitar de fijados':'Fijar arriba'}</button> <button class="del edit" onclick="del('${c.id}')">Eliminar</button></div></div>`}
+
+/* ---- Lugares, ramas, razas, idiomas, grupos y otros ---- */
+function subnav(){return `<div class="bar">${[['o','#/otros','Elementos'],['m','#/magia','Magia'],['e','#/esgrima','Esgrima'],['i','#/idiomas','Idiomas']].map(([k,h,n])=>`<a class="chip ${SEC==k?'on':''}" href="${h}">${n}</a>`).join('')}</div>`}
+function listE(k){
+  const base=k==='m'||k==='e'?'o':k,cfg=ENT[base],arr=base==='o'?D.o.filter(o=>catOf(o)===k):D[base],t=term.toLowerCase();
+  const nom={m:'Magia',e:'Esgrima'}[k]||cfg.n,vac={m:'Todavía no hay magias. Crea la primera con «Nueva magia».',e:'Todavía no hay estilos de esgrima. Crea el primero con «Nuevo estilo de esgrima».'}[k]||cfg.vacio;
+  const res=arr.filter(o=>!t||[o.name,o.type,o.rank||(o.ranks||[]).map(x=>x.v+' '+x.r).join(' '),o.desc,...(base==='g'?(o.members||[]).map(m=>mname(m)+' '+m.oficio+' '+m.rol):[])].join(' ').toLowerCase().includes(t));
+  const sorted=sortBy(res);
+  $('#app').innerHTML=`${'meio'.includes(k)?subnav():''}<div class="bar"><span class="mut">${res.length} de ${arr.length} en ${nom.toLowerCase()}</span>${ordSel(`listE('${k}')`)}</div>
+  <div class="grid">${sorted.map(o=>{const n=base==='g'?(o.members||[]).length:memOf(base,o).length,u=base==='g'?'integrante':'personaje';return `<div class="card" tabindex="0" role="link" onclick="location.hash='#/${base}/${o.id}'" onkeydown="if(event.key=='Enter')this.click()">${pic(o)}<div class="in"><h3>${esc(o.name)}</h3><div class="mut">${cfg.type&&o.type?esc(o.type)+' · ':''}${base==='n'&&o.rank?esc(o.rank)+' · ':''}${base==='g'&&grRank(o)?'Rango '+esc(grRank(o))+' · ':''}${n} ${u}${n==1?'':'s'}</div></div></div>`}).join('')||`<p class="mut">${arr.length?'Nada coincide con la búsqueda.':vac}</p>`}</div>`}
+function detailE(k,o){
+  const cfg=ENT[k],arr=D[k];
+  const up=arr.find(x=>x.id===o.parent),kids=arr.filter(x=>x.parent===o.id).sort(byName);
+  const lk=x=>`<a class="rel" href="#/${k}/${x.id}">${esc(x.name)}</a>`;
+  const sec=(t,h)=>`<div class="sec"><h3>${t}</h3>${h}</div>`;
+  const L=k==='o'?lvls(o):[];
+  let miembros='',subs='';
+  if(k==='g'){
+    const ms=o.members||[];
+    miembros=sec(`${cfg.mem} (${ms.length})`,`<div>${ms.map(m=>{const c=m.c?byId(m.c):null;return `<div class="mrow">${c?`<a class="rel" href="#/p/${c.id}">${sx(c)}${esc(c.name)}${cruz(c)}</a>`:`<span class="rel">${esc(mname(m))}</span>`}<span class="mut">${[m.oficio,m.rol].filter(Boolean).map(esc).join(' · ')}</span></div>`}).join('')||'<span class="mut">Sin integrantes todavía.</span>'}</div>`)}
+  else{
+    const mem=memOf(k,o).sort(byName);
+    const ent=c=>c.others.filter(x=>x.id===o.id),top=c=>Math.max(-1,...ent(c).map(x=>L.indexOf(x.lv)));
+    const cnt=k==='o'?'':['masculino','femenino','desconocido'].map(s=>[s,mem.filter(c=>c.sex===s).length]).filter(x=>x[1]).map(([s,n])=>`${GLIFO[s]?`<span class="sx ${s==='femenino'?'f':'m'}">${GLIFO[s]}</span>`:'?'} ${n}`).join(' · ');
+    const memS=k==='o'?[...mem].sort((a,b)=>top(b)-top(a)||byName(a,b)):mem;
+    miembros=sec(`${cfg.mem} (${mem.length})`,`${cnt&&mem.length>1?`<p class="mut" style="margin:0 0 6px">${cnt}</p>`:''}<div class="row">${memS.map(c=>`<a class="rel" href="#/p/${c.id}">${sx(c)}${esc(c.name)}${cruz(c)}${k==='o'?skillTxt(ent(c)):''}</a>`).join('')||'<span class="mut">Ninguno todavía.</span>'}</div>`);
+    const dset=descendants(arr,o.id);dset.delete(o.id);
+    const sub=dset.size?chars.filter(c=>!mem.includes(c)).map(c=>({c,n:[...new Set(k==='o'?c.others.map(x=>x.id):c[cfg.key])].filter(i=>dset.has(i))})).filter(x=>x.n.length).sort((a,b)=>byName(a.c,b.c)):[];
+    subs=sub.length?sec(`${{l:'En lugares dentro',r:'En subramas',z:'En subrazas',i:'En dialectos',n:'En variantes',o:'En sus elementos'}[k]} (${sub.length})`,`<div class="row">${sub.map(x=>`<a class="rel" href="#/p/${x.c.id}">${sx(x.c)}${esc(x.c.name)}${cruz(x.c)} <span class="mut">· ${x.n.map(i=>esc(getE(k,i)?.name||'')).join(', ')}</span></a>`).join('')}</div>`):''}
+  const lugares=k==='i'||k==='n'?(o.places||[]).map(id=>getE('l',id)).filter(Boolean):[];
+  const idiomas=k==='l'?D.i.filter(i=>(i.places||[]).includes(o.id)):[];
+  const bestias=k==='l'?D.n.filter(m=>(m.places||[]).includes(o.id)):[];
+  $('#app').innerHTML=`<p><a href="#/${k==='o'?CAT[catOf(o)]:cfg.h}">← ${esc(k==='o'?{m:'Magia',e:'Esgrima',o:'Otros'}[catOf(o)]:cfg.n)}</a></p><div class="page"><div>${pic(o)}</div><div>
+  <h2 style="font-size:32px">${esc(o.name)}</h2>
+  ${cfg.type&&o.type?`<p class="mut">${esc(o.type)}</p>`:''}
+  ${k==='g'&&(o.ranks||[]).length?`<p class="mut">Rango del grupo: ${[...o.ranks].sort((a,b)=>vn(a.v)-vn(b.v)).map(x=>(x.v?esc(x.v)+': ':'')+esc(x.r)).join(' · ')}</p>`:''}
+  ${(k==='n'||k==='g')&&(o.rank||o.firstApp||o.firstMention)?`<p class="mut">${[o.rank?'Peligro: '+esc(o.rank):'',o.firstApp?'Primera aparición: '+esc(o.firstApp):'',o.firstMention?'Primera mención: '+esc(o.firstMention):''].filter(Boolean).join(' · ')}</p>`:''}
+  ${up?sec(esc(cfg.par.replace(' (opcional)','')),`<div class="row">${lk(up)}</div>`):''}
+  ${L.length?sec(`Niveles${o.levels&&o.levels.length?'':' (heredados)'}`,`<div class="row">${L.map((x,i)=>`<span class="rel">${i+1}. ${esc(x)}</span>`).join('')}</div>`):''}
+  ${lugares.length?sec(k==='n'?'Hábitat':'Se habla en',`<div class="row">${lugares.map(x=>`<a class="rel" href="#/l/${x.id}">${esc(x.name)}</a>`).join('')}</div>`):''}
+  ${idiomas.length?sec('Idiomas que se hablan aquí',`<div class="row">${idiomas.map(x=>`<a class="rel" href="#/i/${x.id}">${esc(x.name)}</a>`).join('')}</div>`):''}
+  ${bestias.length?sec('Monstruos que viven aquí',`<div class="row">${bestias.map(x=>`<a class="rel" href="#/n/${x.id}">${esc(x.name)}</a>`).join('')}</div>`):''}
+  ${kids.length?sec(cfg.kids,`<div class="row">${kids.map(lk).join('')}</div>`):''}
+  ${miembros}${subs}
+  ${sec('Descripción',`<div style="white-space:pre-wrap;max-width:70ch">${o.desc?link(o.desc):'<span class="mut">Sin descripción todavía.</span>'}</div>`)}
+  <button class="edit" onclick="openE('${k}','${o.id}')">Editar</button> <button class="del edit" onclick="delE('${k}','${o.id}')">Eliminar</button></div></div>`}
+
+/* ---- Cajas de relación reutilizables ---- */
+const poolOf=k=>SRC[k]==='c'?chars:D[SRC[k]];
+function box(k,label=LBL[k]){const pl=poolOf(k);
+  return `<label>${label}</label><div class="relbox" data-k="${k}">${form.sel[k].map(i=>pl.find(o=>o.id===i)).filter(Boolean).map(o=>`<span class="rel">${esc(o.name)} <a data-rm="${o.id}" role="button" tabindex="0" aria-label="Quitar ${esc(o.name)}">×</a></span>`).join('')}<input list="dl-${SRC[k]}" placeholder="Escribe un nombre y pulsa Enter"></div>`}
+function wire(root,again){root.querySelectorAll('.relbox').forEach(b=>{const k=b.dataset.k,pool=poolOf(k),inp=b.querySelector('input');
+  const redo=()=>{again();root.querySelector(`[data-k="${k}"] input`)?.focus()};
+  const take=()=>{const v=inp.value.trim();if(!v)return 0;const o=pool.find(x=>x.name.toLowerCase()===v.toLowerCase());
+    if(!o||(form.kind==='c'&&SRC[k]==='c'&&o.id===form.id))return -1;
+    if(!form.sel[k].includes(o.id))form.sel[k].push(o.id);return 1};
+  inp.onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();const r=take();if(r<0)toast('Elige un elemento existente de la lista');else if(r)redo()};
+  inp.oninput=e=>{if(!e.inputType||e.inputType==='insertReplacementText'){if(take()>0)redo()}};
+  inp.onchange=()=>{if(take()>0)again()};
+  b.querySelectorAll('[data-rm]').forEach(a=>{a.onclick=()=>{form.sel[k]=form.sel[k].filter(i=>i!==a.dataset.rm);redo()};a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();a.click()}}})})}
+function commitBoxes(root){let ok=true;root.querySelectorAll('.relbox').forEach(b=>{const k=b.dataset.k,v=b.querySelector('input').value.trim();if(!v)return;
+  const o=poolOf(k).find(x=>x.name.toLowerCase()===v.toLowerCase());
+  if(!o||(form.kind==='c'&&SRC[k]==='c'&&o.id===form.id)){ok=false;toast(`"${v}" no coincide con ningún elemento existente`);return}
+  if(!form.sel[k].includes(o.id))form.sel[k].push(o.id)});return ok}
+function fillLists(){for(const [s,a] of [['c',chars],['l',D.l],['r',D.r],['z',D.z],['i',D.i],['n',D.n],['of',D.o.filter(x=>x.type==='Oficio'&&x.parent)]])$('#dl-'+s).innerHTML=a.map(x=>`<option value="${esc(x.name)}">`).join('')}
+
+/* ---- Imagen: archivo o enlace ---- */
+function imgInit(root){root.querySelector('.imgblk').innerHTML=`<label>Imagen: sube un archivo (se guarda dentro de la wiki) o pega un enlace</label><input type="file" accept="image/*" onchange="pickImg(event)"><input class="iurl" type="url" inputmode="url" placeholder="https://… enlace a la imagen" oninput="setUrl(this)" onchange="checkUrl(this)" style="margin-top:6px"><div class="iprev"></div>`;imgPrev(root,true)}
+function imgPrev(root,fill){const p=root.querySelector('.iprev');
+  p.innerHTML=form.img?`<img src="${esc(form.img)}" alt="Vista previa" referrerpolicy="no-referrer" onerror="this.alt='No se pudo cargar esa imagen'"><button type="button" onclick="clearImg(this)">Quitar imagen</button>`:'';
+  if(fill)root.querySelector('.iurl').value=/^https?:\/\//i.test(form.img)?form.img:''}
+function setUrl(el){const v=el.value.trim(),root=el.closest('dialog');
+  if(!v){form.img='';imgPrev(root,false)}else if(/^https?:\/\/\S+$/i.test(v)){form.img=v;imgPrev(root,false)}}
+function checkUrl(el){const v=el.value.trim();if(v&&!/^https?:\/\/\S+$/i.test(v))toast('El enlace debe empezar por http:// o https://')}
+function clearImg(b){form.img='';imgPrev(b.closest('dialog'),true)}
+function toData(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,360/Math.max(i.width,i.height)),cv=document.createElement('canvas');cv.width=i.width*s;cv.height=i.height*s;cv.getContext('2d').drawImage(i,0,0,cv.width,cv.height);ok(cv.toDataURL('image/jpeg',.82))};i.onerror=no;i.src=r.result};r.onerror=no;r.readAsDataURL(f)})}
+function galDraw(){const g=$('#dlg .gal');
+  g.innerHTML=`<label>Más imágenes (opcional)</label><div class="row">${form.imgs.map((u,i)=>`<span class="gi"><img class="th" src="${esc(u)}" alt="Imagen adicional ${i+1}" referrerpolicy="no-referrer"><span class="gb"><a role="button" tabindex="0" title="Usar como principal" aria-label="Usar la imagen ${i+1} como principal" data-star="${i}">★</a><a role="button" tabindex="0" title="Quitar" aria-label="Quitar la imagen ${i+1}" data-del="${i}">✕</a></span></span>`).join('')||'<span class="mut">Todavía no hay más imágenes.</span>'}</div><input type="file" accept="image/*" multiple onchange="galFiles(event)" style="margin-top:6px"><input id="galUrl" type="url" inputmode="url" placeholder="https://… enlace a otra imagen" style="margin-top:6px"><button type="button" onclick="galAddUrl()" style="margin-top:6px">Agregar enlace</button>`;
+  const key=a=>{a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();a.click()}}};
+  g.querySelectorAll('[data-del]').forEach(a=>{key(a);a.onclick=()=>{form.imgs.splice(+a.dataset.del,1);galDraw()}});
+  g.querySelectorAll('[data-star]').forEach(a=>{key(a);a.onclick=()=>{const i=+a.dataset.star,old=form.img;form.img=form.imgs[i];if(old)form.imgs[i]=old;else form.imgs.splice(i,1);imgPrev(dlg,true);galDraw()}})}
+async function galFiles(e){const fs=[...e.target.files];let n=0;for(const f of fs){try{form.imgs.push(await toData(f));n++}catch{toast('No se pudo leer '+f.name)}}e.target.value='';if(n)toast(n+' imagen'+(n==1?'':'es')+' agregada'+(n==1?'':'s'));galDraw()}
+function galAddUrl(){const el=$('#galUrl'),v=el.value.trim();if(!/^https?:\/\/\S+$/i.test(v))return toast('El enlace debe empezar por http:// o https://');form.imgs.push(v);galDraw()}
+function pickImg(e){const f=e.target.files[0];if(!f)return;const root=e.target.closest('dialog'),r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,360/Math.max(i.width,i.height)),cv=document.createElement('canvas');cv.width=i.width*s;cv.height=i.height*s;cv.getContext('2d').drawImage(i,0,0,cv.width,cv.height);form.img=cv.toDataURL('image/jpeg',.82);imgPrev(root,true);toast('Imagen lista')};i.onerror=()=>toast('No se pudo leer esa imagen');i.src=r.result};r.readAsDataURL(f)}
+
+/* ---- Formulario de personaje ---- */
+const drawRels=()=>{$('#rels').innerHTML=CKEYS.map(k=>box(k)).join('');wire($('#rels'),drawRels)};
+function addCF(l='',v=''){const d=document.createElement('div');d.className='cf';d.innerHTML=`<input class="cl" placeholder="Dato (Ej: Clan)" value="${esc(l)}" style="width:35%"><input class="cv" placeholder="Valor" value="${esc(v)}"><button type="button" onclick="this.parentElement.remove()" aria-label="Quitar">×</button>`;$('#cfs').appendChild(d)}
+function addRank(v='',r='',p=''){const d=document.createElement('div');d.className='rk';d.innerHTML=`<input class="kv" placeholder="Volumen (Ej: Vol. 3)" value="${esc(v)}" style="width:32%" aria-label="Volumen"><input class="kr" list="dl-rk" placeholder="Rango (Ej: F)" value="${esc(r)}" style="width:26%" aria-label="Rango"><input class="kp" list="dl-of" placeholder="Profesión (Ej: Mago)" value="${esc(p)}" aria-label="Profesión"><button type="button" onclick="this.parentElement.remove()" aria-label="Quitar rango">×</button>`;$('#ranks').appendChild(d)}
+function deathToggle(){const m=$('#fSt').value==='fallecido';$('#deathBox').style.display=m?'':'none';const out=$('#fDeathOut').checked;$('#fDeathVol').disabled=out;if(out)$('#fDeathVol').value=''}
+function addBio(v='',t=''){const d=document.createElement('div');d.className='bv';d.innerHTML=`<div class="bvh"><input class="bvv" placeholder="Volumen (Ej: Volumen 2)" value="${esc(v)}" aria-label="Volumen"><button type="button" onclick="this.closest('.bv').remove()" aria-label="Quitar este volumen">×</button></div><textarea class="bvt" rows="3" placeholder="Qué se cuenta de este personaje en ese volumen" aria-label="Biografía de ese volumen">${esc(t)}</textarea>`;$('#bios').appendChild(d)}
+function addAge(v='',a=''){const d=document.createElement('div');d.className='ar';d.innerHTML=`<input class="av" placeholder="Volumen (Ej: Vol. 3)" value="${esc(v)}" style="width:40%"><input class="aa" placeholder="Edad (Ej: 10 años)" value="${esc(a)}"><button type="button" onclick="this.parentElement.remove()" aria-label="Quitar edad">×</button>`;$('#ages').appendChild(d)}
+function addOther(id='',lv='',v='',cat='o'){const d=document.createElement('div');d.className='or';
+  d.innerHTML=`<select class="oi" aria-label="Elemento"><option value="">— Elemento —</option>${D.o.filter(o=>catOf(o)===cat).sort(byName).map(o=>`<option value="${o.id}" ${o.id===id?'selected':''}>${esc(o.name)}</option>`).join('')}</select><input class="ov" placeholder="Volumen" value="${esc(v)}" aria-label="Volumen" style="width:26%"><select class="ol" aria-label="Nivel"></select><button type="button" onclick="this.parentElement.remove()" aria-label="Quitar">×</button>`;
+  const si=d.querySelector('.oi'),sl=d.querySelector('.ol');
+  const fillL=cur=>{const o=D.o.find(x=>x.id===si.value),opts=o?[...lvls(o)]:[];if(cur&&!opts.includes(cur))opts.push(cur);sl.innerHTML='<option value="">Sin nivel</option>'+opts.map(v=>`<option ${v===cur?'selected':''}>${esc(v)}</option>`).join('')};
+  si.onchange=()=>fillL('');fillL(lv);$({m:'#othersM',e:'#othersE',o:'#others'}[cat]||'#others').appendChild(d)}
+function openForm(id){if(!CAN_EDIT)return toast(RO);const c=id?byId(id):null;
+  form={kind:'c',id:c?.id||'',img:c?.img||'',imgs:[...(c?.imgs||[])],sel:{}};CKEYS.forEach(k=>form.sel[k]=[...(c?.[k]||[])]);
+  $('#ftitle').textContent=c?'Editar personaje':'Nuevo personaje';
+  $('#fName').value=c?.name||'';$('#fSex').value=c?.sex||'desconocido';$('#fWorld').value=c?.world||'';$('#fApp').value=c?.firstApp||'';$('#fMen').value=c?.firstMention||'';$('#fSt').value=c?.status||'vivo';$('#fTags').value=(c?.tags||[]).join(', ');$('#fBio').value=c?.bio||'';$('#fNicks').value=(c?.nicks||[]).join(', ');$('#bios').innerHTML='';(c?.bios||[]).forEach(b=>addBio(b.v,b.t));$('#fDeathVol').value=c?.deathVol||'';$('#fDeathOut').checked=!!c?.deathOut;deathToggle();
+  $('#ages').innerHTML='';(c?.ages||[]).forEach(a=>addAge(a.v,a.a));
+  $('#ranks').innerHTML='';(c?.ranks||[]).forEach(x=>addRank(x.v,x.r,x.p));
+  $('#others').innerHTML='';$('#othersM').innerHTML='';$('#othersE').innerHTML='';(c?.others||[]).forEach(x=>{const it=getE('o',x.id);addOther(x.id,x.lv,x.v,it?catOf(it):'o')});
+  $('#cfs').innerHTML='';(c?.custom||[]).forEach(f=>addCF(f.l,f.v));
+  fillLists();imgInit(dlg);galDraw();drawRels();dlg.showModal()}
+async function save(e){if(!CAN_EDIT)return toast(RO);e.preventDefault();if(!commitBoxes($('#rels')))return;snap();
+  const custom=[...document.querySelectorAll('.cf')].filter(r=>r.querySelector('.cl')&&r.querySelector('.cv')).map(r=>({l:r.querySelector('.cl').value.trim(),v:r.querySelector('.cv').value.trim()})).filter(f=>f.l&&f.v);
+  const ages=[...document.querySelectorAll('.ar')].map(r=>({v:r.querySelector('.av').value.trim(),a:r.querySelector('.aa').value.trim()})).filter(x=>x.a);
+  const ranks=[...document.querySelectorAll('.rk')].map(r=>({v:r.querySelector('.kv').value.trim(),r:r.querySelector('.kr').value.trim(),p:r.querySelector('.kp').value.trim()})).filter(x=>x.r||x.p);
+  const seen=new Set,others=[...document.querySelectorAll('.or')].map(r=>({id:r.querySelector('.oi').value,v:r.querySelector('.ov').value.trim(),lv:r.querySelector('.ol').value})).filter(x=>x.id&&!seen.has(x.id+'|'+x.v)&&seen.add(x.id+'|'+x.v));
+  const bios=[...document.querySelectorAll('.bv')].map(r=>({v:r.querySelector('.bvv').value.trim(),t:r.querySelector('.bvt').value.trim()})).filter(b=>b.t);
+  const st=$('#fSt').value,dOut=st==='fallecido'&&$('#fDeathOut').checked,dVol=st==='fallecido'&&!dOut?$('#fDeathVol').value.trim():'';
+  const data={name:$('#fName').value.trim(),sex:$('#fSex').value,world:$('#fWorld').value,firstApp:$('#fApp').value.trim(),firstMention:$('#fMen').value.trim(),ages,ranks,others,status:$('#fSt').value,tags:$('#fTags').value.split(',').map(s=>s.trim()).filter(Boolean),img:form.img,imgs:form.imgs,bio:$('#fBio').value.trim(),bios,nicks:$('#fNicks').value.split(',').map(x=>x.trim()).filter(Boolean),deathVol:dVol,deathOut:dOut,custom,...form.sel};
+  let c=byId(form.id);c?Object.assign(c,data):chars.push(c=fix({id:'c'+Date.now(),createdAt:Date.now(),...data}));
+  sync(chars,c);await persist();dlg.close();toast('Personaje guardado');route()}
+async function del(id){if(!CAN_EDIT)return toast(RO);const c=byId(id);if(!confirm(`¿Eliminar a "${c.name}"? Podrás recuperarlo con "Restaurar copia previa".`))return;snap();
+  D.g.forEach(g=>(g.members||[]).forEach(m=>{if(m.c===id){m.name=m.name||c.name;m.c=''}}));
+  chars=chars.filter(x=>x.id!==id);chars.forEach(o=>Object.keys(REL).forEach(k=>o[k]=(o[k]||[]).filter(i=>i!==id)));await persist();location.hash='#/';toast('Personaje eliminado')}
+
+/* ---- Formulario de lugar / rama / raza / idioma / grupo / otro ---- */
+function descendants(arr,id){const out=new Set([id]);let grow=true;while(grow){grow=false;arr.forEach(x=>{if(x.parent&&out.has(x.parent)&&!out.has(x.id)){out.add(x.id);grow=true}})}return out}
+const drawE=()=>{const k=form.kind;if(k==='o'||k==='g')return;let h=box('members',ENT[k].mem);if(k==='i')h+=box('places','Lugares donde se habla');if(k==='n')h+=box('places','Hábitat (lugares donde vive)');$('#eBoxes').innerHTML=h;wire($('#eBoxes'),drawE)};
+function addGR(v='',r=''){const d=document.createElement('div');d.className='gk';d.innerHTML=`<input class="gkv" placeholder="Volumen (Ej: Vol. 3)" value="${esc(v)}" style="width:55%" aria-label="Volumen"><select class="gkr" aria-label="Rango"><option value="">Rango</option>${['F','E','D','C','B','A','S'].map(x=>`<option ${x===r?'selected':''}>${x}</option>`).join('')}</select><button type="button" onclick="this.parentElement.remove()" aria-label="Quitar rango">×</button>`;$('#grks').appendChild(d)}
+function addGM(m={}){const d=document.createElement('div');d.className='gm';
+  d.innerHTML=`<input class="gc" list="dl-c" placeholder="Personaje o nombre libre" value="${esc(m.c?(byId(m.c)?.name||m.name||''):(m.name||''))}" aria-label="Integrante"><input class="go" list="dl-of" placeholder="Oficio (Ej: Guerrera)" value="${esc(m.oficio||'')}" aria-label="Oficio"><input class="gr" list="dl-rol" placeholder="Función (Ej: Tanque)" value="${esc(m.rol||'')}" aria-label="Función"><button type="button" onclick="this.parentElement.remove()" aria-label="Quitar integrante">×</button>`;$('#gms').appendChild(d)}
+function newItem(){if(!CAN_EDIT)return toast(RO);if(SEC==='c')openForm();else if(SEC==='m')openE('o','','Magia');else if(SEC==='e')openE('o','','Esgrima');else openE(SEC)}
+function openE(k,id,pre=''){if(!CAN_EDIT)return toast(RO);const cfg=ENT[k],o=id?getE(k,id):null,arr=D[k];
+  form={kind:k,id:o?.id||'',img:o?.img||'',sel:{members:o&&k!=='o'&&k!=='g'?memOf(k,o).map(c=>c.id):[],places:[...(o?.places||[])]}};
+  $('#f2title').textContent=o?cfg.ed:cfg.nw;$('#eSave').textContent=cfg.sv;
+  $('#eName').value=o?.name||'';$('#eDesc').value=o?.desc||'';
+  const bad=o?descendants(arr,o.id):new Set();
+  $('#eExtra').innerHTML=(cfg.type?`<label>Tipo</label><input id="eType" list="${cfg.type}" placeholder="${k==='l'?'Ciudad, aldea, región...':k==='n'?'Bestia, dragón, insecto...':'Magia, esgrima, oficio...'}" value="${esc(o?o.type||'':pre)}">`:'')+
+    `<label>${cfg.par}</label><select id="eParent"><option value="">— Ninguno —</option>${arr.filter(x=>!bad.has(x.id)).sort(byName).map(x=>`<option value="${x.id}" ${x.id===o?.parent?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`+
+    (k==='o'?`<label>Niveles (de menor a mayor, separados por coma; si lo dejas vacío usa los de «Pertenece a»)</label><input id="eLevels" placeholder="Principiante, Intermedio, Avanzado, Santo, Real, Imperial, Divino" value="${esc((o?.levels||[]).join(', '))}">`:'')+
+    (k==='n'?`<label>Rango de peligro</label><input id="eRank" placeholder="Ej: Rango B" value="${esc(o?.rank||'')}">`:'')+(k==='n'||k==='g'?`<div class="g2"><div><label>Primera aparición</label><input id="eFApp" placeholder="Volumen 1" value="${esc(o?.firstApp||'')}"></div><div><label>Primera mención</label><input id="eFMen" placeholder="Volumen 1" value="${esc(o?.firstMention||'')}"></div></div>`:'')+
+    (k==='g'?`<label>Rango del grupo por volumen (F a S)</label><div id="grks"></div><button type="button" onclick="addGR()" style="margin-top:6px">Agregar rango</button>`:'');
+  fillLists();imgInit(dlg2);
+  if(k==='g'){$('#eBoxes').innerHTML='<label>Integrantes (personaje existente o nombre libre), con oficio y función</label><div id="gms"></div><button type="button" onclick="addGM()" style="margin-top:6px">Agregar integrante</button>';(o?.members||[]).forEach(addGM);(o?.ranks||[]).forEach(x=>addGR(x.v,x.r))}
+  else if(k==='o')$('#eBoxes').innerHTML='';
+  else drawE();
+  dlg2.showModal()}
+async function saveE(e){if(!CAN_EDIT)return toast(RO);e.preventDefault();if(!commitBoxes($('#eBoxes')))return;snap();
+  const k=form.kind,cfg=ENT[k],arr=D[k];
+  const data={name:$('#eName').value.trim(),desc:$('#eDesc').value.trim(),img:form.img,parent:$('#eParent').value,type:cfg.type?$('#eType').value.trim():''};
+  if(k==='o')data.levels=$('#eLevels').value.split(',').map(s=>s.trim()).filter(Boolean);
+  if(k==='i')data.places=form.sel.places;
+  if(k==='g')data.ranks=[...document.querySelectorAll('.gk')].map(r=>({v:r.querySelector('.gkv').value.trim(),r:r.querySelector('.gkr').value})).filter(x=>x.r);
+  if(k==='n'){data.places=form.sel.places;data.rank=$('#eRank').value.trim()}
+  if(k==='n'||k==='g'){data.firstApp=$('#eFApp').value.trim();data.firstMention=$('#eFMen').value.trim()}
+  if(k==='g')data.members=[...document.querySelectorAll('.gm')].map(r=>{const v=r.querySelector('.gc').value.trim(),ch=chars.find(c=>c.name.toLowerCase()===v.toLowerCase());return{c:ch?.id||'',name:ch?'':v,oficio:r.querySelector('.go').value.trim(),rol:r.querySelector('.gr').value.trim()}}).filter(m=>m.c||m.name);
+  let o=getE(k,form.id);o?Object.assign(o,data):arr.push(o={id:k+Date.now(),createdAt:Date.now(),...data});
+  if(k!=='o'&&k!=='g')chars.forEach(c=>{const key=cfg.key,has=c[key].includes(o.id),want=form.sel.members.includes(c.id);if(want&&!has)c[key].push(o.id);if(!want&&has)c[key]=c[key].filter(i=>i!==o.id)});
+  await persist();dlg2.close();toast('Guardado');route()}
+async function delE(k,id){if(!CAN_EDIT)return toast(RO);const o=getE(k,id),cfg=ENT[k],back=k==='o'?CAT[catOf(o)]:cfg.h;
+  if(!confirm(`¿Eliminar "${o.name}"? Los personajes no se borran. Podrás recuperarlo con "Restaurar copia previa".`))return;snap();
+  D[k]=D[k].filter(x=>x.id!==id);D[k].forEach(x=>{if(x.parent===id)x.parent=''});
+  if(k==='l')[...D.i,...D.n].forEach(i=>i.places=(i.places||[]).filter(p=>p!==id));
+  if(k!=='g')chars.forEach(c=>{if(k==='o')c.others=c.others.filter(x=>x.id!==id);else c[cfg.key]=c[cfg.key].filter(i=>i!==id)});
+  await persist();location.hash='#/'+back;toast('Eliminado')}
+
+/* ---- Nube (GitHub) ---- */
+const GHKEY='wiki_gh';
+const ghLoadCfg=()=>{try{return JSON.parse(localStorage.getItem(GHKEY)||sessionStorage.getItem(GHKEY)||'null')}catch{return null}};
+const ghSaveCfg=(c,rem)=>{try{localStorage.removeItem(GHKEY);sessionStorage.removeItem(GHKEY);(rem?localStorage:sessionStorage).setItem(GHKEY,JSON.stringify(c))}catch{}};
+const ghClearCfg=()=>{try{localStorage.removeItem(GHKEY);sessionStorage.removeItem(GHKEY)}catch{}};
+const b64e=t=>{const b=new TextEncoder().encode(t);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(o)};
+const b64d=t=>{const bin=atob(t.replace(/\s/g,'')),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)};
+const ghReq=(cfg,path,opt={})=>fetch('https://api.github.com'+path,{cache:'no-store',...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+cfg.token,...(opt.headers||{})}});
+const ghRepo=c=>`/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}`;
+const ghFile=c=>`${ghRepo(c)}/contents/${c.path.split('/').map(encodeURIComponent).join('/')}`;
+async function ghRead(cfg){
+  const u=ghFile(cfg)+'?ref='+encodeURIComponent(cfg.branch);
+  const r=await ghReq(cfg,u);
+  if(r.status===404){const rr=await ghReq(cfg,ghRepo(cfg));
+    if(rr.status===404)throw new Error('No encontré ese repositorio. Revisa el usuario y el nombre, y que el token tenga acceso a él.');
+    if(rr.status===401||rr.status===403)throw new Error('El token no tiene acceso a ese repositorio.');
+    return null}
+  if(r.status===401)throw new Error('El token no es válido o venció.');
+  if(r.status===403)throw new Error('El token no tiene permiso o se alcanzó el límite de GitHub; prueba en unos minutos.');
+  if(!r.ok)throw new Error('GitHub respondió '+r.status);
+  const j=await r.json();SHA=j.sha;
+  let text;if(j.content&&j.encoding==='base64')text=b64d(j.content);else{const r2=await ghReq(cfg,u,{headers:{Accept:'application/vnd.github.raw+json'}});if(!r2.ok)throw new Error('No pude leer el archivo ('+r2.status+')');text=await r2.text()}
+  try{return JSON.parse(text)}catch{throw new Error('El archivo de datos en GitHub no es un JSON válido.')}}
+async function ghWrite(msg){
+  const cfg=GH,body={message:msg,content:b64e(JSON.stringify(dataObj(),null,1)),branch:cfg.branch};if(SHA)body.sha=SHA;
+  const r=await ghReq(cfg,ghFile(cfg),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(r.status===409||r.status===422){const e=new Error('conflicto');e.conflict=true;throw e}
+  if(r.status===401||r.status===403)throw new Error('El token no tiene permiso de escritura en ese repositorio (debe ser «Contents: Read and write»).');
+  if(!r.ok)throw new Error('GitHub respondió '+r.status);
+  SHA=(await r.json()).content.sha}
+function applyRemote(d){chars=(d.chars||[]);for(const [k,n] of Object.entries(KDB))D[k]=d[n]||[];chars.forEach(fix);D.g.forEach(fixG);FLAGS=d.meta?.flags||{oficios:1,gremio:1,ojos7:1};IGN=new Set(d.meta?.ignorados||[])}
+const stamp=()=>new Date().toLocaleString('es');
+function markDirty(){dirty=true;setCloud();clearTimeout(saveT);saveT=setTimeout(flush,2500)}
+async function flush(){
+  clearTimeout(saveT);if(MODE!=='cloud'||saving||!dirty)return;
+  saving=true;dirty=false;ghErr='';setCloud();
+  try{await ghWrite('Actualiza la wiki · '+stamp())}
+  catch(e){if(e.conflict){try{await resolveConflict()}catch(e2){dirty=true;ghErr=e2.message}}else{dirty=true;ghErr=e.message}}
+  saving=false;
+  if(ghErr)toast('No se pudo guardar en GitHub: '+ghErr);
+  if(dirty&&!ghErr)return flush();
+  setCloud()}
+async function resolveConflict(){
+  const old=SHA,remote=await ghRead(GH);
+  if(remote&&SHA===old)throw new Error('GitHub rechazó el guardado (¿existe la rama «'+GH.branch+'»?)');
+  if(confirm('Esta wiki cambió en GitHub desde otro lugar mientras la editabas.\n\nAceptar = guardar IGUAL tu versión (reemplaza lo de GitHub).\nCancelar = cargar la versión de GitHub (se pierden tus cambios sin guardar).')){await ghWrite('Actualiza la wiki (sobrescribe) · '+stamp());dirty=false}
+  else{applyRemote(remote||{});dirty=false;route();toast('Cargué la versión de GitHub')}}
+function setCloud(){const b=$('#cloudBtn');if(!b)return;let t,c='';
+  if(MODE==='cloud'){if(saving)t='☁ Guardando…';else if(ghErr&&dirty){t='⚠ Sin guardar · reintentar';c='warn'}else if(dirty)t='☁ Guardando en un momento…';else{t='☁ Guardado en GitHub';c='ok'}}
+  else if(MODE==='readonly')t='👁 Solo lectura · Conectar';
+  else t='💾 Solo en este navegador · Conectar a la nube';
+  b.textContent=t;b.className=c}
+function cloudClick(){if(MODE==='cloud'&&dirty){flush();return}openCloud()}
+function ghGuess(){const m=location.hostname.match(/^([^.]+)\.github\.io$/);if(!m)return{};const seg=location.pathname.split('/')[1];return{owner:m[1],repo:seg&&!/\.html?$/.test(seg)?seg:m[1]+'.github.io'}}
+function openCloud(){const c=ghLoadCfg()||{...ghGuess(),branch:'main',path:'data.json'};
+  $('#ghOwner').value=c.owner||'';$('#ghRepo').value=c.repo||'';$('#ghBranch').value=c.branch||'main';$('#ghPath').value=c.path||'data.json';$('#ghToken').value=c.token||'';
+  $('#ghMsg').textContent=MODE==='cloud'?'Conectado: los cambios se guardan solos.':'';$('#ghOff').style.display=MODE==='cloud'?'':'none';dlg3.showModal()}
+async function ghConnect(e){e.preventDefault();
+  const cfg={owner:$('#ghOwner').value.trim(),repo:$('#ghRepo').value.trim(),branch:$('#ghBranch').value.trim()||'main',path:$('#ghPath').value.trim()||'data.json',token:$('#ghToken').value.trim()},msg=$('#ghMsg');
+  if(!cfg.owner||!cfg.repo||!cfg.token){msg.textContent='Completa usuario, repositorio y token.';return}
+  msg.textContent='Conectando…';const prevGH=GH,prevMode=MODE;
+  try{GH=cfg;SHA=null;
+    const remote=await ghRead(cfg);
+    if(remote===null){
+      if(!confirm('En ese repositorio todavía no hay «'+cfg.path+'».\n¿Subir ahora los datos que tienes en esta wiki ('+chars.length+' personajes)?')){GH=prevGH;msg.textContent='No se conectó.';return}
+      await ghWrite('Crea la wiki · '+stamp())}
+    else{const n=(remote.chars||[]).length;
+      if(!chars.length||confirm('GitHub ya tiene una wiki guardada ('+n+' personajes).\n\nAceptar = cargar esa versión (reemplaza lo que ves ahora).\nCancelar = ver otra opción.'))applyRemote(remote);
+      else if(confirm('¿Reemplazar lo que hay en GitHub por lo que tienes ahora ('+chars.length+' personajes)?'))await ghWrite('Reemplaza la wiki · '+stamp());
+      else{GH=prevGH;msg.textContent='No se conectó.';return}}
+    ghSaveCfg(cfg,$('#ghRemember').checked);MODE='cloud';CAN_EDIT=true;document.body.classList.remove('ro');dirty=false;ghErr='';dlg3.close();setCloud();route();toast('Conectado a GitHub')}
+  catch(err){GH=prevGH;MODE=prevMode;msg.textContent=err.conflict?'GitHub rechazó el guardado. Revisa que la rama exista.':err.message}}
+async function ghDisconnect(){
+  if(!confirm('¿Desconectar de GitHub? Los datos quedan en GitHub, y aquí se guarda una copia local de lo que ves ahora.'))return;
+  clearTimeout(saveT);if(dirty)await flush().catch(()=>{});
+  ghClearCfg();GH=null;MODE='local';await persist();location.reload()}
+addEventListener('beforeunload',e=>{if(MODE==='cloud'&&(dirty||saving)){e.preventDefault();e.returnValue=''}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+
+/* ---- Copias y datos ---- */
+function aplicar(d){chars=(d.chars||[]);for(const [k,n] of Object.entries(KDB))if(d[n]!==undefined)D[k]=d[n];chars.forEach(fix);D.g.forEach(fixG)}
+async function undo(){if(!CAN_EDIT)return toast(RO);const b=await dbGet('backup');if(!b)return toast('Aún no hay copia previa');const cur=JSON.stringify(pack()),d=JSON.parse(b);
+  aplicar(Array.isArray(d)?{chars:d}:d);await dbSet('backup',cur);await persist();route();toast('Copia previa restaurada')}
+function exportJSON(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dataObj(),null,2)],{type:'application/json'}));a.download='wiki_mushoku_tensei_'+new Date().toISOString().slice(0,10)+'.json';a.click();dbSet('lastExport',Date.now());toast('Copia descargada')}
+function importJSON(e){if(!CAN_EDIT)return toast(RO);const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{
+  const raw=JSON.parse(r.result),old=Array.isArray(raw),d=old?raw:raw.chars;
+  if(!Array.isArray(d)||d.some(x=>!x.id||!x.name))throw 0;
+  if(!confirm(`Se reemplazarán los datos actuales por ${d.length} personajes${old?'':`, ${(raw.places||[]).length} lugares y ${(raw.branches||[]).length} ramas`}. Se guarda una copia previa.`))return;snap();
+  const prev=Object.fromEntries(chars.map(c=>[c.id,c]));
+  const keep=(x,k)=>x[k]||prev[x.id]?.[k]||[];
+  chars=d.map(x=>fix(P(x.id,x.name,{...x,tags:x.tags||[],custom:x.custom||x.customFields?.map(f=>({l:f.label,v:f.value}))||[],places:x.places||(old?prev[x.id]?.places:0)||[],branches:x.branches||(old?prev[x.id]?.branches:0)||[],races:keep(x,'races'),languages:keep(x,'languages'),monsters:keep(x,'monsters'),others:keep(x,'others')})));
+  if(!old)for(const [k,n] of Object.entries(KDB))if(raw[n]!==undefined)D[k]=raw[n];D.g.forEach(fixG);if(!old&&raw.meta){FLAGS=raw.meta.flags||FLAGS;IGN=new Set(raw.meta.ignorados||[...IGN])}
+  await persist();route();toast('Datos importados')}catch{toast('El archivo no tiene el formato correcto')}};r.readAsText(f);e.target.value=''}
+let tt;function toast(m){$('#tmsg').textContent=m;$('#toast').style.display='flex';clearTimeout(tt);tt=setTimeout(()=>$('#toast').style.display='none',3200)}
+
+/* ---- Inicio ---- */
+[dlg,dlg2].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+let prevHash='#/';
+$('#q').oninput=e=>{term=e.target.value;if(!term.trim()){if(location.hash==='#/buscar')location.hash=prevHash;return}if(location.hash!=='#/buscar'){prevHash=location.hash||'#/';location.hash='#/buscar'}else route()};
+$('#q').onkeydown=e=>{if(e.key==='Enter'){const a=document.querySelector('#app a.res');if(a)a.click()}};
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}});
+addEventListener('hashchange',route);
+(async()=>{
+  const cfg=ghLoadCfg();let loaded=null;
+  if(cfg&&cfg.token){try{GH=cfg;loaded=await ghRead(cfg);MODE='cloud'}catch(e){GH=null;ghErr=e.message;setTimeout(()=>toast('No pude conectar con GitHub: '+e.message),700)}}
+  if(MODE!=='cloud'&&/^https?:/.test(location.protocol)){try{const r=await fetch('data.json',{cache:'no-store'});if(r.ok){loaded=await r.json();MODE='readonly'}}catch{}}
+  const L={};let fresh=false;
+  if(loaded){chars=loaded.chars||[];for(const [k,n] of Object.entries(KDB))L[k]=loaded[n];FLAGS=loaded.meta?.flags||{oficios:1,gremio:1,ojos7:1};IGN=new Set(loaded.meta?.ignorados||[])}
+  else{chars=await dbGet('chars')||[];for(const [k,n] of Object.entries(KDB))L[k]=await dbGet(n);FLAGS=await dbGet('flags')||{};IGN=new Set((await dbGet('ignorados'))||[]);if(!chars.length&&MODE!=='cloud'){chars=SEED();fresh=true}}
+  const mig=chars.some(c=>'age' in c||c.races===undefined||c.others===undefined||c.languages===undefined||c.monsters===undefined||c.ranks===undefined||c.bios===undefined||c.nicks===undefined||c.firstMention===undefined);
+  chars.forEach(fix);
+  let guardar=fresh||mig||Object.values(L).some(v=>!v);
+  D.l=L.l||seedE(LUG,'places');D.r=L.r||seedE(RAM,'branches');D.z=L.z||[];D.o=L.o||seedO();
+  D.i=L.i||seedI();D.g=L.g||seedG();D.n=L.n||[];
+  if(D.g.some(g=>g.ranks===undefined))guardar=true;D.g.forEach(fixG);
+  if(!FLAGS.oficios){if(!D.o.some(x=>x.id==='ooficios'))D.o.push(...seedOficios());FLAGS.oficios=1;guardar=true}
+  if(!FLAGS.gremio){if(!D.o.some(x=>x.id==='ogremio'))D.o.push(...seedGremio());if(!D.g.some(x=>x.id==='gdeadend'))D.g.push(seedDeadEnd());FLAGS.gremio=1;guardar=true}
+  if(!FLAGS.ojos7){const ya=new Set(D.o.map(x=>x.id));D.o.push(...seedOjos7().filter(x=>!ya.has(x.id)));FLAGS.ojos7=1;guardar=true}
+  if(guardar&&MODE!=='readonly')await persist();
+  CAN_EDIT=MODE!=='readonly';document.body.classList.toggle('ro',!CAN_EDIT);setCloud();
+  route();
+  if(MODE==='local'){const le=await dbGet('lastExport');if(!le||Date.now()-le>2592e6)setTimeout(()=>toast('Hace tiempo que no exportas una copia de seguridad'),1500)}
+})();
+</script>
+</body>
+</html>
