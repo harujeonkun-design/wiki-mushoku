@@ -4903,7 +4903,13 @@
    "languages": [],
    "monsters": [],
    "ranks": [],
-   "others": [],
+   "others": [
+    {
+     "id": "ogmagos",
+     "v": "",
+     "lv": "B"
+    }
+   ],
    "createdAt": 1795405439644,
    "sex": "masculino",
    "world": "seis-caras",
