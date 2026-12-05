@@ -5180,9 +5180,12 @@
    "tags": [],
    "img": "",
    "imgs": [],
-   "bio": "",
+   "bio": "Un hombre aceptó la solicitud de este cliente: Balda del Gran Vacío, un artesano y renovador, y un arquitecto experto afiliado con el Gremio de Magos en el Ducado de Basherant. Él tenía treinta años de experiencia que abarcaba todo desde el diseñar la distribución de una edificación hasta construirla. Habiendo adquirido sus habilidades en el País Sagrado de Millis, él tenía un buen número de logros notables a su nombre, tal como construir un edificio escolar separado para la Universidad de Magia.\n\nBalda era un hombre un poco testarudo, pero uno bueno cuyas habilidades eran innegables. Él siempre tenía un martillo en su costado, y si encontraba algo que no le gustaba, incluso si era la casa de un extraño, él lo destruiría y reconstruiría. Ese era el temperamento de un verdadero artesano. Él le daría forma a cualquier cosa con su martillo, ya sean edificios o sus propios alumnos. Así fue cómo había adquirido otro apodo: Balda el Martillo.",
    "bios": [],
-   "nicks": [],
+   "nicks": [
+    "Balda del Gran Vacío",
+    "Balda el Martillo"
+   ],
    "deathVol": "",
    "deathOut": false,
    "custom": [],
