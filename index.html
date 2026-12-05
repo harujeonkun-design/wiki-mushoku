@@ -95,6 +95,7 @@ form input:not([type=file]),form select,form textarea{width:100%}
     <div><label>Primera mención</label><input id="fMen" placeholder="Volumen 1"></div>
     <div><label>Mundo</label><select id="fWorld"><option value="">Sin especificar</option><option value="japon">Japón</option><option value="seis-caras">Mundo de las Seis Caras</option><option value="ambos">Ambos mundos</option></select></div>
   </div>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--tx);margin-top:12px"><input type="checkbox" id="fMent" style="width:auto"> Solo mencionado: nunca aparece en la obra (va a la pestaña Mencionados)</label>
   <div id="deathBox" style="display:none"><label>Muerte</label><div class="g2"><input id="fDeathVol" placeholder="Volumen en que murió (Ej: Volumen 3)" aria-label="Volumen en que murió"><label style="display:flex;gap:8px;align-items:center;margin:0;color:var(--tx)"><input type="checkbox" id="fDeathOut" style="width:auto" onchange="deathToggle()"> Murió fuera de la obra</label></div></div>
   <label>Edad por volumen</label><div id="ages"></div>
   <button type="button" onclick="addAge()" style="margin-top:6px">Agregar edad</button>
@@ -200,14 +201,14 @@ const dbSet=async(k,v)=>{try{const d=await idb();await new Promise(ok=>{const t=
 
 /* ---- Datos ---- */
 const DEFW='seis-caras';
-let chars=[],D={l:[],r:[],z:[],i:[],g:[],o:[],n:[]},tagF=new Set,stF='',sxF='',wF=DEFW,rF='',lF='',oF='',aF='',iF='',gF='',kF='',term='',form={},SEC='c';
+let chars=[],D={l:[],r:[],z:[],i:[],g:[],o:[],n:[]},tagF=new Set,stF='',sxF='',wF=DEFW,wFm='',rF='',lF='',oF='',aF='',iF='',gF='',kF='',term='',form={},SEC='c';
 const P=(id,name,o)=>({id,name,firstApp:'Volumen 1',firstMention:'',age:'',status:'vivo',tags:[],img:'',imgs:[],bio:'',bios:[],nicks:[],deathVol:'',deathOut:false,custom:[],parents:[],siblings:[],partners:[],children:[],places:[],branches:[],races:[],languages:[],monsters:[],ranks:[],others:[],createdAt:Date.now(),...o});
 const SEXMAP={rudeus:'masculino',paul:'masculino',zenith:'femenino',norn:'femenino',aisha:'femenino',roxy:'femenino',sylphy:'femenino',eris:'femenino',orsted:'masculino',ghislaine:'femenino',lucy:'femenino',lara:'femenino',arus:'masculino'};
 const fix=c=>{
   if(c.ages===undefined)c.ages=c.age?[{v:'',a:String(c.age)}]:[];delete c.age;
   if(c.sex===undefined)c.sex=SEXMAP[c.id]||'desconocido';
   if(c.world===undefined)c.world='';if(c.firstMention===undefined)c.firstMention='';
-  ['places','branches','races','languages','monsters','others','tags','custom','ages','ranks','imgs','bios','nicks'].forEach(k=>c[k]=c[k]||[]);c.pinned=!!c.pinned;c.deathVol=c.deathVol||'';c.deathOut=!!c.deathOut;return c};
+  ['places','branches','races','languages','monsters','others','tags','custom','ages','ranks','imgs','bios','nicks'].forEach(k=>c[k]=c[k]||[]);c.pinned=!!c.pinned;c.mentioned=!!c.mentioned;c.deathVol=c.deathVol||'';c.deathOut=!!c.deathOut;return c};
 const SEED=()=>{const c=[
 P('rudeus','Rudeus Greyrat',{age:'34 años al reencarnar',tags:['Familia Greyrat','Protagonista','Mago'],parents:['paul','zenith'],siblings:['norn','aisha'],partners:['roxy','sylphy','eris'],children:['lucy','lara','arus'],bio:'Hombre que murió sin lograr nada y reencarna en un mundo de espada y magia, decidido a no repetir sus errores. Su maestra de magia fue Roxy Migurdia.',custom:[{l:'Habilidad',v:'Magia sin cántico'}]}),
 P('paul','Paul Greyrat',{tags:['Familia Greyrat','Espadachín'],status:'fallecido',bio:'Padre de Rudeus y Norn, aventurero y espadachín.'}),
@@ -222,7 +223,7 @@ P('ghislaine','Ghislaine Dedoldia',{tags:['Raza bestial','Espadachina'],bio:'Esp
 P('lucy','Lucy Greyrat',{tags:['Familia Greyrat'],age:'Hija de Rudeus y Roxy',firstApp:'Etapa adulta'}),
 P('lara','Lara Greyrat',{tags:['Familia Greyrat'],age:'Hija de Rudeus y Sylphy',firstApp:'Etapa adulta'}),
 P('arus','Arus Greyrat',{tags:['Familia Greyrat'],age:'Hijo de Rudeus y Eris',firstApp:'Etapa adulta'})];
-c.forEach(sync.bind(null,c));return c};
+c.forEach(sync.bind(null,c));c.forEach(x=>x.world='seis-caras');return c};
 const LUG=[
 {id:'lbuena',name:'Aldea Buena',type:'Aldea',desc:'Aldea donde crece Rudeus y donde conoce a Roxy y a Sylphiette.',members:['rudeus','paul','zenith','norn','aisha','roxy','sylphy']},
 {id:'lsharia',name:'Sharia',type:'Ciudad',desc:'Ciudad de la Universidad de Magia de Ranoa.',members:['rudeus','norn','sylphy']}];
@@ -289,6 +290,16 @@ El título fue muy conocido hasta la Guerra de Laplace, que lo cambió todo: sal
 Paradero de los cuatro de arriba: Dios de la Técnica, desaparecido. Dios Dragón, desaparecido. Dios de la Lucha, desaparecido. Dios Demonio, sellado (no fue retirado de la clasificación porque no estaba muerto).
 
 Se dice que la lista se creó para encontrar a quienes pudieran derrotarlos, pero no se sabe con certeza. Hace cuatrocientos años ya se dudaba de que el Dios de la Técnica hubiera existido.`,['Número Siete – Dios del Norte','Número Seis – Dios de la Espada','Número Cinco – Dios de la Muerte','Número Cuatro – Dios Demonio','Número Tres – Dios de la Lucha','Número Dos – Dios Dragón','Número Uno – Dios de la Técnica'])]};
+const seedMagos=()=>[
+mkO('oninos','Niños Benditos','Condición','',`Niños que nacen con una habilidad sobrehumana única. Suelen verse completamente normales: lo único anormal es la habilidad. Los hay que se mueven a una velocidad inhumana, con fuerza sobrehumana o un oído increíble, de cuerpo más ligero que una pluma o enormemente pesado; que congelan lo que tocan, escupen fuego, filtran veneno por los dedos, se teletransportan distancias cortas, disparan rayos por los ojos, anulan cualquier veneno o pasan un día entero despiertos sin cansarse, entre muchas otras.`),
+mkO('oninos-malditos','Niños Malditos','Condición','oninos','Si la habilidad con la que nace un niño no es particularmente útil, se le clasifica como Niño Maldito. El texto deja este tema de lado por ahora.'),
+mkO('ogmagos','Gremio de Magos','Organización','',`Apoya cualquier actividad relacionada con la magia: vende pergaminos, respalda la creación de implementos mágicos y más. Se puede ser miembro si al menos se domina la magia de nivel Principiante. El rango más bajo es F, y la influencia dentro del gremio hace subir el rango y da acceso a distintos tipos de ayuda.
+
+Membresía al graduarse: la mayoría de las escuelas de magia dan rango E. La Universidad de Magia es especial: da rango D, porque es el corazón del propio gremio, y se puede egresar con rango C si la investigación da frutos.
+
+Estructura: un miembro de rango A equivale a un gerente de sucursal, y el rango S forma parte del liderazgo central del gremio. El Director George es de rango S y el subdirector, de rango B.
+
+El protagonista es miembro, pero solo de rango F.`,['F','E','D','C','B','A','S'])];
 const seedI=()=>{const t=Date.now(),pl=n=>D.l.find(x=>x.name===n)?.id,L=(id,name,desc,places,parent)=>({id,name,type:'',parent:parent||'',img:'',desc,places:places.filter(Boolean),createdAt:t});return[
 L('ihumana','Lengua Humana','Usada en el Continente Central. Es la única que no lleva el nombre de un dios. Quienes la hablan en el Continente Central se dividen en tres regiones (norte, oeste y sur), con diferencias menores entre sí, algo parecido al inglés americano y el británico. También se habla en el sur del Continente de Millis.',[pl('Continente Central')]),
 L('ihnorte','Dialecto del norte','Dialecto de la lengua Humana de la región norte del Continente Central.',[],'ihumana'),
@@ -336,8 +347,8 @@ function busqView(){
   if(!q){$('#app').innerHTML='<p class="mut">Escribe en el buscador para buscar en personajes, lugares, razas, monstruos, ramas, grupos, magia, esgrima, otros e idiomas a la vez.</p>';return}
   const snip=t=>{const i=fold(t).indexOf(q);if(i<0)return'';const a=Math.max(0,i-30),b=Math.min(t.length,i+q.length+50);return(a>0?'…':'')+t.slice(a,b).replace(/\s+/g,' ')+(b<t.length?'…':'')};
   const test=(o,parts)=>{if(fold(o.name).includes(q))return{s:0,sub:''};for(const p of parts)if(p&&fold(p).includes(q))return{s:1,sub:snip(p)};return null};
-  const G=[['Personajes',[]],['Lugares',[]],['Razas',[]],['Monstruos',[]],['Ramas familiares',[]],['Grupos',[]],['Magia',[]],['Esgrima',[]],['Otros',[]],['Idiomas',[]]],gi=n=>G.find(x=>x[0]===n)[1];
-  chars.forEach(c=>{const r=test(c,[...c.nicks.map(n=>'Apodo: '+n),c.bio,...c.bios.map(b=>b.v+': '+b.t),c.deathOut?'Murió fuera de la obra':c.deathVol?'Murió en '+c.deathVol:'',c.tags.join(', '),c.firstApp,c.firstMention,c.ages.map(a=>a.v+' '+a.a).join(', '),c.ranks.map(x=>x.v+' '+x.r+' '+x.p).join(', '),c.custom.map(f=>f.l+': '+f.v).join(', '),MUNDO[c.world],SEXO[c.sex]]);if(r)gi('Personajes').push({...r,k:'p',o:c})});
+  const G=[['Personajes',[]],['Mencionados',[]],['Lugares',[]],['Razas',[]],['Monstruos',[]],['Ramas familiares',[]],['Grupos',[]],['Magia',[]],['Esgrima',[]],['Otros',[]],['Idiomas',[]]],gi=n=>G.find(x=>x[0]===n)[1];
+  chars.forEach(c=>{const r=test(c,[...c.nicks.map(n=>'Apodo: '+n),c.bio,...c.bios.map(b=>b.v+': '+b.t),c.deathOut?'Murió fuera de la obra':c.deathVol?'Murió en '+c.deathVol:'',c.tags.join(', '),c.firstApp,c.firstMention,c.ages.map(a=>a.v+' '+a.a).join(', '),c.ranks.map(x=>x.v+' '+x.r+' '+x.p).join(', '),c.custom.map(f=>f.l+': '+f.v).join(', '),MUNDO[c.world],SEXO[c.sex]]);if(r)gi(c.mentioned?'Mencionados':'Personajes').push({...r,k:'p',o:c})});
   const lab={l:'Lugares',r:'Ramas familiares',z:'Razas',n:'Monstruos',g:'Grupos',i:'Idiomas'};
   Object.keys(lab).concat('o').forEach(k=>D[k].forEach(o=>{const r=test(o,[o.type,o.rank,o.desc,(o.levels||[]).join(', '),...(k==='g'?(o.members||[]).map(m=>mname(m)+' '+m.oficio+' '+m.rol):[])]);if(r)gi(k==='o'?{m:'Magia',e:'Esgrima',o:'Otros'}[catOf(o)]:lab[k]).push({...r,k,o})}));
   const tot=G.reduce((a,g)=>a+g[1].length,0);
@@ -363,7 +374,8 @@ function pendientes(){
   add(G,'p-lugar','Sin lugar asociado',cs(c=>!c.places.length));
   add(G,'p-sexo','Sexo sin definir',cs(c=>c.sex==='desconocido'));
   add(G,'p-mundo','Sin mundo',cs(c=>!c.world));
-  add(G,'p-app','Sin primera aparición ni mención',cs(c=>!c.firstApp&&!c.firstMention));
+  add(G,'p-app','Sin primera aparición ni mención',cs(c=>c.mentioned?!c.firstMention:(!c.firstApp&&!c.firstMention)));
+  add(G,'p-mencion','Tienen mención pero ninguna aparición (¿son solo mencionados?)',cs(c=>!c.mentioned&&c.firstMention&&!c.firstApp));
   add(G,'p-ovol','Magia, esgrima u oficios sin volumen',cs(c=>c.others.some(x=>!x.v)));
   add(G,'p-onivel','Magia o esgrima sin nivel',cs(c=>c.others.some(x=>{const o=getE('o',x.id);return o&&!x.lv&&lvls(o).length})));
   add(G,'p-rvol','Rango de aventurero sin volumen',cs(c=>c.ranks.some(x=>!x.v)));
@@ -434,9 +446,9 @@ function link(text){
 const pic=o=>{const u=o.img||(o.imgs&&o.imgs[0])||'';return u?`<img class="pic" src="${esc(u)}" alt="${esc(o.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="imgFail(this)">`:`<div class="pic" aria-hidden="true">${esc(o.name[0])}</div>`};
 const galPic=c=>{const all=[c.img,...(c.imgs||[])].filter(Boolean);if(all.length<2)return pic(c);return `<img class="pic" id="bigpic" src="${esc(all[0])}" alt="${esc(c.name)}" referrerpolicy="no-referrer" onerror="imgFail(this)"><div class="row" style="margin-top:8px">${all.map((u,i)=>`<img class="th" src="${esc(u)}" alt="Imagen ${i+1} de ${esc(c.name)}" referrerpolicy="no-referrer" loading="lazy" tabindex="0" onclick="const b=document.getElementById('bigpic');if(b&&b.tagName==='IMG')b.src=this.src" onkeydown="if(event.key=='Enter')this.click()" onerror="this.remove()">`).join('')}</div>`};
 function imgFail(i){const d=document.createElement('div');d.className=i.className;d.textContent=(i.alt||'?')[0];d.title='No se pudo cargar la imagen';i.replaceWith(d)}
-const TABS=[['c','#/','Personajes'],['l','#/lugares','Lugares'],['z','#/razas','Razas'],['n','#/monstruos','Monstruos'],['r','#/ramas','Ramas familiares'],['g','#/grupos','Grupos'],['x','#/otros','Otros'],['q','#/pendientes','Pendientes']];
-const tabOf=k=>'meio'.includes(k)?'x':k;
-const NEWL={m:'Nueva magia',e:'Nuevo estilo de esgrima'};
+const TABS=[['c','#/','Personajes'],['w','#/mencionados','Mencionados'],['l','#/lugares','Lugares'],['z','#/razas','Razas'],['n','#/monstruos','Monstruos'],['g','#/grupos','Grupos'],['x','#/otros','Otros'],['q','#/pendientes','Pendientes']];
+const tabOf=k=>'meior'.includes(k)?'x':k;
+const NEWL={m:'Nueva magia',e:'Nuevo estilo de esgrima',w:'Nuevo mencionado'};
 const CAT={m:'magia',e:'esgrima',o:'otros'};
 const catOf=o=>{const g=t=>/magia/i.test(t)?'m':/esgrima/i.test(t)?'e':'';let x=o,n=0;while(x.parent&&n++<50){const p=D.o.find(y=>y.id===x.parent);if(!p)break;x=p}return g(o.type||'')||g((x.type||'')+' '+x.name)||'o'};
 function navDraw(){const t=tabOf(SEC),np=pendientes().reduce((a,c)=>a+c.items.length,0);
@@ -445,37 +457,39 @@ function navDraw(){const t=tabOf(SEC),np=pendientes().reduce((a,c)=>a+c.items.le
   if(SEC!=='q'&&SEC!=='s')$('#newBtn').textContent=SEC==='c'?'Nuevo personaje':NEWL[SEC]||ENT[SEC].nw}
 function route(){const h=location.hash;let m,o;
   if(h!=='#/buscar'&&term){term='';$('#q').value=''}
-  if((m=h.match(/^#\/p\/(.+)$/))&&(o=byId(decodeURIComponent(m[1])))){SEC='c';detail(o)}
+  if((m=h.match(/^#\/p\/(.+)$/))&&(o=byId(decodeURIComponent(m[1])))){SEC=o.mentioned?'w':'c';detail(o)}
   else if((m=h.match(/^#\/([lrzigon])\/(.+)$/))&&(o=getE(m[1],decodeURIComponent(m[2])))){SEC=m[1]==='o'?catOf(o):m[1];detailE(m[1],o)}
   else if((m=h.match(/^#\/(lugares|ramas|razas|monstruos|idiomas|grupos|otros|magia|esgrima)$/))){SEC=KH[m[1]];listE(SEC)}
   else if(h==='#/buscar'){SEC='s';busqView()}
+  else if(h==='#/mencionados'){SEC='w';list()}
   else if(h==='#/pendientes'){SEC='q';pendView()}
   else{SEC='c';list()}
   navDraw();scrollTo(0,0)}
 function pin(id){if(!CAN_EDIT)return toast(RO);const c=byId(id);c.pinned=!c.pinned;persist();toast(c.pinned?'Fijado arriba de la lista':'Ya no está fijado');route()}
-function limpiar(){tagF=new Set;wF=DEFW;stF=sxF=rF=lF=oF=aF=iF=gF=kF='';list()}
+function limpiar(){tagF=new Set;wF=DEFW;wFm='';stF=sxF=rF=lF=oF=aF=iF=gF=kF='';list()}
 function list(){
-  const tags=[...new Set(chars.flatMap(c=>c.tags))].sort();
+  const base=chars.filter(c=>!!c.mentioned===(SEC==='w')),WV=SEC==='w'?wFm:wF;
+  const tags=[...new Set(base.flatMap(c=>c.tags))].sort();
   const t=term.toLowerCase();
   const sR=rF?descendants(D.z,rF):new Set,sL=lF?descendants(D.l,lF):new Set,sO=oF?descendants(D.o,oF):new Set,sI=iF?descendants(D.i,iF):new Set,sG=gF?descendants(D.g,gF):new Set;
-  const apps=[...new Set(chars.map(c=>c.firstApp).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
+  const apps=[...new Set(base.map(c=>c.firstApp).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
   const optsE=(arr,sel)=>[...arr].sort(byName).map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${esc(x.name)}</option>`).join('');
   const rks=[...new Set(chars.flatMap(c=>c.ranks.map(x=>x.r)).filter(Boolean))].sort();
-  const act=tagF.size||stF||sxF||(wF!==DEFW)||rF||lF||oF||aF||iF||gF||kF;
-  const res=chars.filter(c=>(!tagF.size||[...tagF].every(x=>c.tags.includes(x)))&&(!stF||c.status===stF)&&(!sxF||c.sex===sxF)&&(!wF||c.world===wF||c.world==='ambos')&&(!aF||c.firstApp===aF)&&(!rF||c.races.some(i=>sR.has(i)))&&(!lF||c.places.some(i=>sL.has(i)))&&(!iF||c.languages.some(i=>sI.has(i)))&&(!kF||c.ranks.some(x=>x.r===kF))&&(!oF||c.others.some(x=>sO.has(x.id)))&&(!gF||D.g.some(g=>sG.has(g.id)&&(g.members||[]).some(m=>m.c===c.id)))&&(!t||[c.name,c.bio,c.firstApp,c.firstMention,c.ages.map(a=>a.v+' '+a.a).join(' '),c.ranks.map(x=>x.v+' '+x.r+' '+x.p).join(' '),c.sex,MUNDO[c.world]||'',c.tags.join(' '),c.custom.map(f=>f.l+' '+f.v).join(' ')].join(' ').toLowerCase().includes(t)));
+  const act=tagF.size||stF||sxF||(SEC==='w'?wFm:wF!==DEFW)||rF||lF||oF||aF||iF||gF||kF;
+  const res=base.filter(c=>(!tagF.size||[...tagF].every(x=>c.tags.includes(x)))&&(!stF||c.status===stF)&&(!sxF||c.sex===sxF)&&(!WV||c.world===WV||c.world==='ambos')&&(!aF||c.firstApp===aF)&&(!rF||c.races.some(i=>sR.has(i)))&&(!lF||c.places.some(i=>sL.has(i)))&&(!iF||c.languages.some(i=>sI.has(i)))&&(!kF||c.ranks.some(x=>x.r===kF))&&(!oF||c.others.some(x=>sO.has(x.id)))&&(!gF||D.g.some(g=>sG.has(g.id)&&(g.members||[]).some(m=>m.c===c.id)))&&(!t||[c.name,c.bio,c.firstApp,c.firstMention,c.ages.map(a=>a.v+' '+a.a).join(' '),c.ranks.map(x=>x.v+' '+x.r+' '+x.p).join(' '),c.sex,MUNDO[c.world]||'',c.tags.join(' '),c.custom.map(f=>f.l+' '+f.v).join(' ')].join(' ').toLowerCase().includes(t)));
   const base0=sortBy(res),sorted=[...base0.filter(c=>c.pinned),...base0.filter(c=>!c.pinned)];
   const card=c=>`<div class="card" tabindex="0" role="link" onclick="location.hash='#/p/${c.id}'" onkeydown="if(event.key=='Enter')this.click()">${pic(c)}<div class="in"><h3>${sx(c)}${esc(c.name)}${cruz(c)}</h3><div class="mut"><span class="dot ${c.status}"></span>${esc(c.status)} · ${esc(c.firstApp||'')}</div></div></div>`;
   const sel=(v,lab,all,arr)=>arr.length?`<select onchange="${v}=this.value;list()" aria-label="${lab}"><option value="">${all}</option>${optsE(arr,eval(v))}</select>`:'';
-  $('#app').innerHTML=`<div class="bar"><span class="mut">${res.length} de ${chars.length} personajes</span>
+  $('#app').innerHTML=`${SEC==='w'?'<p class="mut" style="margin-top:0">Personajes que solo se mencionan y nunca aparecen en la obra.</p>':''}<div class="bar"><span class="mut">${res.length} de ${base.length} ${SEC==='w'?'mencionados':'personajes'}</span>
   <select onchange="stF=this.value;list()" aria-label="Estado"><option value="">Todos los estados</option>${['vivo','fallecido','desconocido'].map(s=>`<option ${s==stF?'selected':''}>${s}</option>`).join('')}</select>
-  <select onchange="wF=this.value;list()" aria-label="Mundo"><option value="">Todos los mundos</option>${Object.entries(MUNDO).filter(([k])=>k!=='ambos').map(([k,v])=>`<option value="${k}" ${k==wF?'selected':''}>${v}</option>`).join('')}</select>
+  <select onchange="${SEC==='w'?'wFm':'wF'}=this.value;list()" aria-label="Mundo"><option value="">Todos los mundos</option>${Object.entries(MUNDO).filter(([k])=>k!=='ambos').map(([k,v])=>`<option value="${k}" ${k==WV?'selected':''}>${v}</option>`).join('')}</select>
   ${sel('rF','Raza','Todas las razas',D.z)}${sel('iF','Idioma','Todos los idiomas',D.i)}${sel('lF','Lugar','Todos los lugares',D.l)}${sel('gF','Grupo','Todos los grupos',D.g)}${sel('oF','Magia, esgrima y otros','Toda la magia, esgrima y oficios',D.o)}
   ${rks.length?`<select onchange="kF=this.value;list()" aria-label="Rango de aventurero"><option value="">Todos los rangos de aventurero</option>${rks.map(r=>`<option value="${esc(r)}" ${r==kF?'selected':''}>Rango ${esc(r)}</option>`).join('')}</select>`:''}
   ${apps.length>1?`<select onchange="aF=this.value;list()" aria-label="Primera aparición"><option value="">Toda primera aparición</option>${apps.map(a=>`<option ${a==aF?'selected':''}>${esc(a)}</option>`).join('')}</select>`:''}
   <select onchange="sxF=this.value;list()" aria-label="Sexo"><option value="">Todos los sexos</option>${Object.entries(SEXO).map(([k,v])=>`<option value="${k}" ${k==sxF?'selected':''}>${v}</option>`).join('')}</select>
   ${ordSel('list()')}${act?'<button onclick="limpiar()">Limpiar filtros</button>':''}</div>
   <div class="bar">${tags.map(x=>`<button class="chip ${tagF.has(x)?'on':''}" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-  <div class="grid">${sorted.map(card).join('')||'<p class="mut">Ningún personaje coincide. Cambia los filtros o crea uno nuevo.</p>'}</div>`;
+  <div class="grid">${sorted.map(card).join('')||(SEC==='w'?'<p class="mut">Todavía no hay mencionados. Márcalos con «Solo mencionado» al editar un personaje, o crea uno con «Nuevo mencionado».</p>':'<p class="mut">Ningún personaje coincide. Cambia los filtros o crea uno nuevo.</p>')}</div>`;
   document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const x=b.dataset.t;tagF.has(x)?tagF.delete(x):tagF.add(x);list()})}
 function bioHtml(c){
   const pn=[{n:'General',t:c.bio||''},...[...c.bios].sort((a,b)=>vn(a.v)-vn(b.v)).map(b=>({n:b.v||'Sin volumen',t:b.t}))].filter(p=>p.t.trim());
@@ -490,10 +504,10 @@ function detail(c){
   const ext=[['branches','Ramas familiares','r'],['races','Razas','z'],['languages','Idiomas','i'],['places','Lugares','l']].map(([k,n,s])=>{const a=c[k].map(i=>getE(s,i)).filter(Boolean);return a.length?`<div class="sec"><h3>${n}</h3><div class="row">${a.map(o=>`<a class="rel" href="#/${s}/${o.id}">${esc(o.name)}</a>`).join('')}</div></div>`:''}).join('');
   const oth=[...new Set(c.others.map(x=>x.id))].map(id=>({o:getE('o',id),e:c.others.filter(x=>x.id===id)})).filter(x=>x.o);
   const grp=groupsOf(c).map(g=>({g,ms:g.members.filter(m=>m.c===c.id)}));
-  $('#app').innerHTML=`<p><a href="#/">← Todos los personajes</a></p><div class="page"><div>${galPic(c)}</div><div>
+  $('#app').innerHTML=`<p><a href="${c.mentioned?'#/mencionados':'#/'}">← ${c.mentioned?'Mencionados':'Todos los personajes'}</a></p><div class="page"><div>${galPic(c)}</div><div>
   <h2 style="font-size:32px">${esc(c.name)}${cruz(c)}</h2>
   ${c.nicks.length?`<p class="mut" style="margin:-4px 0 8px">También conocido como ${c.nicks.map(esc).join(', ')}</p>`:''}
-  <p class="mut">${sx(c)}${SEXO[c.sex]||'Desconocido'}${c.world?' · '+MUNDO[c.world]:''} · <span class="dot ${c.status}"></span>${esc(c.status)}${c.status==='fallecido'?(c.deathOut?' fuera de la obra':c.deathVol?' en '+esc(c.deathVol):''):''} · Primera aparición: ${esc(c.firstApp||'sin registrar')}${c.firstMention?' · Primera mención: '+esc(c.firstMention):''}</p>
+  <p class="mut">${sx(c)}${SEXO[c.sex]||'Desconocido'}${c.world?' · '+MUNDO[c.world]:''}${c.mentioned?' · Solo mencionado':''} · <span class="dot ${c.status}"></span>${esc(c.status)}${c.status==='fallecido'?(c.deathOut?' fuera de la obra':c.deathVol?' en '+esc(c.deathVol):''):''} · Primera aparición: ${esc(c.firstApp||'sin registrar')}${c.firstMention?' · Primera mención: '+esc(c.firstMention):''}</p>
   <div class="row sec">${c.tags.map(x=>`<a class="chip" href="#/" onclick="tagF=new Set(['${esc(x).replace(/'/g,'')}'])">${esc(x)}</a>`).join('')}</div>
   ${c.ages.length?`<div class="sec"><h3>Edad por volumen</h3><div class="row">${c.ages.map(a=>`<span class="rel">${a.v?esc(a.v)+': ':''}${esc(a.a)}</span>`).join('')}</div></div>`:''}
   ${c.ranks.length?`<div class="sec"><h3>Gremio de aventureros</h3><div class="row">${[...c.ranks].sort((a,b)=>vn(a.v)-vn(b.v)).map(x=>`<span class="rel">${x.v?esc(x.v)+': ':''}${x.r?'Rango '+esc(x.r):''}${x.p?(x.r?' · ':'')+esc(x.p):''}</span>`).join('')}</div></div>`:''}
@@ -504,13 +518,13 @@ function detail(c){
   <button class="edit" onclick="openForm('${c.id}')">Editar</button> <button class="edit" onclick="pin('${c.id}')">📌 ${c.pinned?'Quitar de fijados':'Fijar arriba'}</button> <button class="del edit" onclick="del('${c.id}')">Eliminar</button></div></div>`}
 
 /* ---- Lugares, ramas, razas, idiomas, grupos y otros ---- */
-function subnav(){return `<div class="bar">${[['o','#/otros','Elementos'],['m','#/magia','Magia'],['e','#/esgrima','Esgrima'],['i','#/idiomas','Idiomas']].map(([k,h,n])=>`<a class="chip ${SEC==k?'on':''}" href="${h}">${n}</a>`).join('')}</div>`}
+function subnav(){return `<div class="bar">${[['o','#/otros','Elementos'],['m','#/magia','Magia'],['e','#/esgrima','Esgrima'],['r','#/ramas','Ramas familiares'],['i','#/idiomas','Idiomas']].map(([k,h,n])=>`<a class="chip ${SEC==k?'on':''}" href="${h}">${n}</a>`).join('')}</div>`}
 function listE(k){
   const base=k==='m'||k==='e'?'o':k,cfg=ENT[base],arr=base==='o'?D.o.filter(o=>catOf(o)===k):D[base],t=term.toLowerCase();
   const nom={m:'Magia',e:'Esgrima'}[k]||cfg.n,vac={m:'Todavía no hay magias. Crea la primera con «Nueva magia».',e:'Todavía no hay estilos de esgrima. Crea el primero con «Nuevo estilo de esgrima».'}[k]||cfg.vacio;
   const res=arr.filter(o=>!t||[o.name,o.type,o.rank||(o.ranks||[]).map(x=>x.v+' '+x.r).join(' '),o.desc,...(base==='g'?(o.members||[]).map(m=>mname(m)+' '+m.oficio+' '+m.rol):[])].join(' ').toLowerCase().includes(t));
   const sorted=sortBy(res);
-  $('#app').innerHTML=`${'meio'.includes(k)?subnav():''}<div class="bar"><span class="mut">${res.length} de ${arr.length} en ${nom.toLowerCase()}</span>${ordSel(`listE('${k}')`)}</div>
+  $('#app').innerHTML=`${'meior'.includes(k)?subnav():''}<div class="bar"><span class="mut">${res.length} de ${arr.length} en ${nom.toLowerCase()}</span>${ordSel(`listE('${k}')`)}</div>
   <div class="grid">${sorted.map(o=>{const n=base==='g'?(o.members||[]).length:memOf(base,o).length,u=base==='g'?'integrante':'personaje';return `<div class="card" tabindex="0" role="link" onclick="location.hash='#/${base}/${o.id}'" onkeydown="if(event.key=='Enter')this.click()">${pic(o)}<div class="in"><h3>${esc(o.name)}</h3><div class="mut">${cfg.type&&o.type?esc(o.type)+' · ':''}${base==='n'&&o.rank?esc(o.rank)+' · ':''}${base==='g'&&grRank(o)?'Rango '+esc(grRank(o))+' · ':''}${n} ${u}${n==1?'':'s'}</div></div></div>`}).join('')||`<p class="mut">${arr.length?'Nada coincide con la búsqueda.':vac}</p>`}</div>`}
 function detailE(k,o){
   const cfg=ENT[k],arr=D[k];
@@ -599,10 +613,10 @@ function addOther(id='',lv='',v='',cat='o'){const d=document.createElement('div'
   const si=d.querySelector('.oi'),sl=d.querySelector('.ol');
   const fillL=cur=>{const o=D.o.find(x=>x.id===si.value),opts=o?[...lvls(o)]:[];if(cur&&!opts.includes(cur))opts.push(cur);sl.innerHTML='<option value="">Sin nivel</option>'+opts.map(v=>`<option ${v===cur?'selected':''}>${esc(v)}</option>`).join('')};
   si.onchange=()=>fillL('');fillL(lv);$({m:'#othersM',e:'#othersE',o:'#others'}[cat]||'#others').appendChild(d)}
-function openForm(id){if(!CAN_EDIT)return toast(RO);const c=id?byId(id):null;
+function openForm(id,ment){if(!CAN_EDIT)return toast(RO);const c=id?byId(id):null;
   form={kind:'c',id:c?.id||'',img:c?.img||'',imgs:[...(c?.imgs||[])],sel:{}};CKEYS.forEach(k=>form.sel[k]=[...(c?.[k]||[])]);
-  $('#ftitle').textContent=c?'Editar personaje':'Nuevo personaje';
-  $('#fName').value=c?.name||'';$('#fSex').value=c?.sex||'desconocido';$('#fWorld').value=c?.world||'';$('#fApp').value=c?.firstApp||'';$('#fMen').value=c?.firstMention||'';$('#fSt').value=c?.status||'vivo';$('#fTags').value=(c?.tags||[]).join(', ');$('#fBio').value=c?.bio||'';$('#fNicks').value=(c?.nicks||[]).join(', ');$('#bios').innerHTML='';(c?.bios||[]).forEach(b=>addBio(b.v,b.t));$('#fDeathVol').value=c?.deathVol||'';$('#fDeathOut').checked=!!c?.deathOut;deathToggle();
+  $('#ftitle').textContent=c?'Editar personaje':ment?'Nuevo mencionado':'Nuevo personaje';
+  $('#fName').value=c?.name||'';$('#fSex').value=c?.sex||'desconocido';$('#fWorld').value=c?.world||'';$('#fApp').value=c?.firstApp||'';$('#fMen').value=c?.firstMention||'';$('#fSt').value=c?.status||'vivo';$('#fTags').value=(c?.tags||[]).join(', ');$('#fBio').value=c?.bio||'';$('#fNicks').value=(c?.nicks||[]).join(', ');$('#bios').innerHTML='';(c?.bios||[]).forEach(b=>addBio(b.v,b.t));$('#fDeathVol').value=c?.deathVol||'';$('#fDeathOut').checked=!!c?.deathOut;deathToggle();$('#fMent').checked=c?!!c.mentioned:!!ment;
   $('#ages').innerHTML='';(c?.ages||[]).forEach(a=>addAge(a.v,a.a));
   $('#ranks').innerHTML='';(c?.ranks||[]).forEach(x=>addRank(x.v,x.r,x.p));
   $('#others').innerHTML='';$('#othersM').innerHTML='';$('#othersE').innerHTML='';(c?.others||[]).forEach(x=>{const it=getE('o',x.id);addOther(x.id,x.lv,x.v,it?catOf(it):'o')});
@@ -615,7 +629,7 @@ async function save(e){if(!CAN_EDIT)return toast(RO);e.preventDefault();if(!comm
   const seen=new Set,others=[...document.querySelectorAll('.or')].map(r=>({id:r.querySelector('.oi').value,v:r.querySelector('.ov').value.trim(),lv:r.querySelector('.ol').value})).filter(x=>x.id&&!seen.has(x.id+'|'+x.v)&&seen.add(x.id+'|'+x.v));
   const bios=[...document.querySelectorAll('.bv')].map(r=>({v:r.querySelector('.bvv').value.trim(),t:r.querySelector('.bvt').value.trim()})).filter(b=>b.t);
   const st=$('#fSt').value,dOut=st==='fallecido'&&$('#fDeathOut').checked,dVol=st==='fallecido'&&!dOut?$('#fDeathVol').value.trim():'';
-  const data={name:$('#fName').value.trim(),sex:$('#fSex').value,world:$('#fWorld').value,firstApp:$('#fApp').value.trim(),firstMention:$('#fMen').value.trim(),ages,ranks,others,status:$('#fSt').value,tags:$('#fTags').value.split(',').map(s=>s.trim()).filter(Boolean),img:form.img,imgs:form.imgs,bio:$('#fBio').value.trim(),bios,nicks:$('#fNicks').value.split(',').map(x=>x.trim()).filter(Boolean),deathVol:dVol,deathOut:dOut,custom,...form.sel};
+  const data={name:$('#fName').value.trim(),sex:$('#fSex').value,world:$('#fWorld').value,firstApp:$('#fApp').value.trim(),firstMention:$('#fMen').value.trim(),ages,ranks,others,status:$('#fSt').value,tags:$('#fTags').value.split(',').map(s=>s.trim()).filter(Boolean),img:form.img,imgs:form.imgs,bio:$('#fBio').value.trim(),bios,nicks:$('#fNicks').value.split(',').map(x=>x.trim()).filter(Boolean),deathVol:dVol,deathOut:dOut,mentioned:$('#fMent').checked,custom,...form.sel};
   let c=byId(form.id);c?Object.assign(c,data):chars.push(c=fix({id:'c'+Date.now(),createdAt:Date.now(),...data}));
   sync(chars,c);await persist();dlg.close();toast('Personaje guardado');route()}
 async function del(id){if(!CAN_EDIT)return toast(RO);const c=byId(id);if(!confirm(`¿Eliminar a "${c.name}"? Podrás recuperarlo con "Restaurar copia previa".`))return;snap();
@@ -628,7 +642,7 @@ const drawE=()=>{const k=form.kind;if(k==='o'||k==='g')return;let h=box('members
 function addGR(v='',r=''){const d=document.createElement('div');d.className='gk';d.innerHTML=`<input class="gkv" placeholder="Volumen (Ej: Vol. 3)" value="${esc(v)}" style="width:55%" aria-label="Volumen"><select class="gkr" aria-label="Rango"><option value="">Rango</option>${['F','E','D','C','B','A','S'].map(x=>`<option ${x===r?'selected':''}>${x}</option>`).join('')}</select><button type="button" onclick="this.parentElement.remove()" aria-label="Quitar rango">×</button>`;$('#grks').appendChild(d)}
 function addGM(m={}){const d=document.createElement('div');d.className='gm';
   d.innerHTML=`<input class="gc" list="dl-c" placeholder="Personaje o nombre libre" value="${esc(m.c?(byId(m.c)?.name||m.name||''):(m.name||''))}" aria-label="Integrante"><input class="go" list="dl-of" placeholder="Oficio (Ej: Guerrera)" value="${esc(m.oficio||'')}" aria-label="Oficio"><input class="gr" list="dl-rol" placeholder="Función (Ej: Tanque)" value="${esc(m.rol||'')}" aria-label="Función"><button type="button" onclick="this.parentElement.remove()" aria-label="Quitar integrante">×</button>`;$('#gms').appendChild(d)}
-function newItem(){if(!CAN_EDIT)return toast(RO);if(SEC==='c')openForm();else if(SEC==='m')openE('o','','Magia');else if(SEC==='e')openE('o','','Esgrima');else openE(SEC)}
+function newItem(){if(!CAN_EDIT)return toast(RO);if(SEC==='c')openForm();else if(SEC==='w')openForm('',true);else if(SEC==='m')openE('o','','Magia');else if(SEC==='e')openE('o','','Esgrima');else openE(SEC)}
 function openE(k,id,pre=''){if(!CAN_EDIT)return toast(RO);const cfg=ENT[k],o=id?getE(k,id):null,arr=D[k];
   form={kind:k,id:o?.id||'',img:o?.img||'',sel:{members:o&&k!=='o'&&k!=='g'?memOf(k,o).map(c=>c.id):[],places:[...(o?.places||[])]}};
   $('#f2title').textContent=o?cfg.ed:cfg.nw;$('#eSave').textContent=cfg.sv;
@@ -781,6 +795,7 @@ addEventListener('hashchange',route);
   if(!FLAGS.oficios){if(!D.o.some(x=>x.id==='ooficios'))D.o.push(...seedOficios());FLAGS.oficios=1;guardar=true}
   if(!FLAGS.gremio){if(!D.o.some(x=>x.id==='ogremio'))D.o.push(...seedGremio());if(!D.g.some(x=>x.id==='gdeadend'))D.g.push(seedDeadEnd());FLAGS.gremio=1;guardar=true}
   if(!FLAGS.ojos7){const ya=new Set(D.o.map(x=>x.id));D.o.push(...seedOjos7().filter(x=>!ya.has(x.id)));FLAGS.ojos7=1;guardar=true}
+  if(!FLAGS.magos){const ya=new Set(D.o.map(x=>x.id));D.o.push(...seedMagos().filter(x=>!ya.has(x.id)));FLAGS.magos=1;guardar=true}
   if(guardar&&MODE!=='readonly')await persist();
   CAN_EDIT=MODE!=='readonly';document.body.classList.toggle('ro',!CAN_EDIT);setCloud();
   route();
