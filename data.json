@@ -761,7 +761,13 @@
    "languages": [],
    "monsters": [],
    "ranks": [],
-   "others": [],
+   "others": [
+    {
+     "id": "o1793587552129",
+     "v": "Volumen 10",
+     "lv": "Avanzado"
+    }
+   ],
    "createdAt": 1792992535377,
    "sex": "femenino",
    "world": "seis-caras",
