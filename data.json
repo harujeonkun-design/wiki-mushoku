@@ -5244,6 +5244,45 @@
    "monsters": [],
    "pinned": false,
    "mentioned": false
+  },
+  {
+   "id": "c1796449596372",
+   "createdAt": 1796449596372,
+   "name": "Auber",
+   "sex": "masculino",
+   "world": "seis-caras",
+   "firstApp": "Volumen 10",
+   "firstMention": "",
+   "ages": [],
+   "ranks": [],
+   "others": [
+    {
+     "id": "onorte",
+     "v": "",
+     "lv": "Imperial"
+    }
+   ],
+   "status": "vivo",
+   "tags": [],
+   "img": "",
+   "imgs": [],
+   "bio": "Su túnica estaba pintada de tonos del arcoíris, y debajo de ella, él usaba unas botas que llegaban hasta sus rodillas, con cuatro espadas en su cadera. En su mejilla había un tatuaje de un pavo real, y su cabello estaba levantado en un estilo que se abría en la cima, como una parábola.",
+   "bios": [],
+   "nicks": [],
+   "deathVol": "",
+   "deathOut": false,
+   "mentioned": false,
+   "custom": [],
+   "parents": [],
+   "siblings": [],
+   "partners": [],
+   "children": [],
+   "branches": [],
+   "races": [],
+   "languages": [],
+   "places": [],
+   "monsters": [],
+   "pinned": false
   }
  ],
  "places": [
