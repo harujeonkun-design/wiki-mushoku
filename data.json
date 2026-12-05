@@ -7131,15 +7131,17 @@
   {
    "id": "n1796439242547",
    "createdAt": 1796439242547,
-   "name": "ata afortunada",
-   "desc": "",
+   "name": "Rata Afortunada",
+   "desc": "Una especie superior de la rata fangosa, y el equivalente a un monstruo de rango D. Sus pelajes son espléndidos, con una gran resistencia al veneno y al ácido.",
    "img": "",
    "parent": "",
    "type": "",
-   "places": [],
+   "places": [
+    "l1792960402931"
+   ],
    "rank": "",
    "firstApp": "",
-   "firstMention": ""
+   "firstMention": "Volumen 10"
   }
  ],
  "others": [
