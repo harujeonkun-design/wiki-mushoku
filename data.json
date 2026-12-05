@@ -4,7 +4,8 @@
   "flags": {
    "oficios": 1,
    "gremio": 1,
-   "ojos7": 1
+   "ojos7": 1,
+   "magos": 1
   },
   "ignorados": []
  },
@@ -56,7 +57,8 @@
      "a": "-"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1792890207907",
@@ -103,7 +105,8 @@
      "a": "34"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1792890687645",
@@ -145,7 +148,8 @@
    "sex": "masculino",
    "world": "japon",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1792890894205",
@@ -187,7 +191,8 @@
    "sex": "masculino",
    "world": "japon",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1792891938871",
@@ -227,7 +232,8 @@
    "sex": "masculino",
    "world": "japon",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1792892010334",
@@ -267,7 +273,8 @@
    "sex": "femenino",
    "world": "japon",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1792895807381",
@@ -301,7 +308,8 @@
    "sex": "femenino",
    "world": "japon",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1792896550384",
@@ -453,7 +461,8 @@
      "a": "16"
     }
    ],
-   "pinned": true
+   "pinned": true,
+   "mentioned": false
   },
   {
    "id": "c1792897176665",
@@ -508,7 +517,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1792897515615",
@@ -591,7 +601,8 @@
      "a": "30"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1792897574892",
@@ -627,7 +638,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1792946846691",
@@ -697,7 +709,8 @@
      "a": "43"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1792992535377",
@@ -762,7 +775,8 @@
      "a": "10"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1792992776213",
@@ -804,7 +818,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1792993166866",
@@ -840,7 +855,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793322367064",
@@ -880,7 +896,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793322502916",
@@ -916,7 +933,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793323207607",
@@ -955,7 +973,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793592303610",
@@ -1000,7 +1019,8 @@
      "a": "3-5"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793592383002",
@@ -1045,7 +1065,8 @@
      "a": "6"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793596449099",
@@ -1095,7 +1116,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793653442211",
@@ -1135,7 +1157,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793653645520",
@@ -1188,7 +1211,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793678447764",
@@ -1233,7 +1257,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793678780978",
@@ -1275,7 +1300,8 @@
    "sex": "femenino",
    "world": "japon",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793679040775",
@@ -1307,7 +1333,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793679153264",
@@ -1354,7 +1381,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793679291478",
@@ -1386,7 +1414,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793679631107",
@@ -1425,7 +1454,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793680318270",
@@ -1526,7 +1556,8 @@
      "a": "17"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793726208743",
@@ -1567,7 +1598,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793755379947",
@@ -1609,7 +1641,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793756952387",
@@ -1648,7 +1681,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793757991879",
@@ -1682,7 +1716,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793758081888",
@@ -1714,7 +1749,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793762740996",
@@ -1755,7 +1791,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793768648340",
@@ -1797,7 +1834,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793769749598",
@@ -1836,7 +1874,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793769851245",
@@ -1884,7 +1923,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793931766985",
@@ -1931,7 +1971,8 @@
      "a": "15"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793932429241",
@@ -1974,7 +2015,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793932704804",
@@ -2006,7 +2048,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793932857661",
@@ -2038,7 +2081,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793932932447",
@@ -2080,7 +2124,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793935577247",
@@ -2118,7 +2163,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793936300363",
@@ -2156,7 +2202,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793938913118",
@@ -2188,7 +2235,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793940048995",
@@ -2255,7 +2303,8 @@
      "a": "566"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793941934459",
@@ -2297,7 +2346,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1793942216494",
@@ -2335,7 +2385,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794254122317",
@@ -2382,7 +2433,8 @@
      "a": "102"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794434835015",
@@ -2416,7 +2468,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794434988447",
@@ -2456,7 +2509,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794446238593",
@@ -2488,7 +2542,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794446399489",
@@ -2520,7 +2575,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794446606037",
@@ -2552,7 +2608,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794448872838",
@@ -2586,7 +2643,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794452696351",
@@ -2618,7 +2676,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794452742773",
@@ -2660,7 +2719,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794452872828",
@@ -2702,7 +2762,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794673671197",
@@ -2736,7 +2797,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794695704015",
@@ -2780,7 +2842,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794700811480",
@@ -2812,7 +2875,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794702092977",
@@ -2868,7 +2932,8 @@
      "a": "17"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794702310186",
@@ -2919,7 +2984,8 @@
      "a": "10"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794710343953",
@@ -2966,7 +3032,8 @@
      "a": "16 - 17"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794712353419",
@@ -3000,7 +3067,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794885114532",
@@ -3046,7 +3114,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794886350739",
@@ -3089,7 +3158,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794970603296",
@@ -3131,7 +3201,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794970653632",
@@ -3171,7 +3242,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794970689976",
@@ -3203,7 +3275,8 @@
    "sex": "desconocido",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794970727061",
@@ -3246,7 +3319,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794970833460",
@@ -3287,7 +3361,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794972533125",
@@ -3321,7 +3396,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794973892394",
@@ -3360,7 +3436,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794974116232",
@@ -3399,7 +3476,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1794976035896",
@@ -3446,7 +3524,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795060972603",
@@ -3480,7 +3559,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795060998146",
@@ -3514,7 +3594,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795142624759",
@@ -3546,7 +3627,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795146253690",
@@ -3580,7 +3662,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795222928242",
@@ -3695,7 +3778,8 @@
      "a": "16"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795226325753",
@@ -3727,7 +3811,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795227393916",
@@ -3764,7 +3849,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795234258879",
@@ -3798,7 +3884,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795234286784",
@@ -3836,7 +3923,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795235176754",
@@ -3870,7 +3958,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795236800477",
@@ -3902,7 +3991,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795237045448",
@@ -3939,7 +4029,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795271992311",
@@ -3980,7 +4071,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795273495380",
@@ -4028,7 +4120,8 @@
      "a": "26"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795275280299",
@@ -4066,7 +4159,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795275305183",
@@ -4104,7 +4198,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795275635486",
@@ -4141,7 +4236,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795298120878",
@@ -4188,7 +4284,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795323833517",
@@ -4220,7 +4317,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795325454367",
@@ -4252,7 +4350,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795327188328",
@@ -4284,7 +4383,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795327592364",
@@ -4321,7 +4421,8 @@
      "a": "16"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795329830298",
@@ -4353,7 +4454,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795329991703",
@@ -4396,7 +4498,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795330201354",
@@ -4434,7 +4537,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795366295723",
@@ -4482,7 +4586,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795378682890",
@@ -4514,7 +4619,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795398357633",
@@ -4546,7 +4652,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795398846491",
@@ -4585,7 +4692,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795399060221",
@@ -4617,7 +4725,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795403994349",
@@ -4660,7 +4769,8 @@
      "a": "40"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795405439644",
@@ -4694,7 +4804,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795469442700",
@@ -4734,7 +4845,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795480092545",
@@ -4766,7 +4878,8 @@
    "sex": "femenino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795481177643",
@@ -4798,7 +4911,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795487568837",
@@ -4839,7 +4953,8 @@
      "a": "6"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795488731273",
@@ -4871,7 +4986,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795559976839",
@@ -4905,7 +5021,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795574485933",
@@ -4952,7 +5069,8 @@
      "a": "18"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795574580816",
@@ -4986,7 +5104,8 @@
    "sex": "masculino",
    "world": "seis-caras",
    "ages": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1795628674988",
@@ -5031,7 +5150,8 @@
      "a": "14"
     }
    ],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   },
   {
    "id": "c1796360147211",
@@ -5063,7 +5183,8 @@
    "languages": [],
    "places": [],
    "monsters": [],
-   "pinned": false
+   "pinned": false,
+   "mentioned": false
   }
  ],
  "places": [
@@ -7375,6 +7496,44 @@
    "parent": "",
    "type": "Oficio",
    "levels": []
+  },
+  {
+   "id": "oninos",
+   "name": "Niños Benditos",
+   "type": "Condición",
+   "parent": "",
+   "img": "",
+   "desc": "Niños que nacen con una habilidad sobrehumana única. Suelen verse completamente normales: lo único anormal es la habilidad. Los hay que se mueven a una velocidad inhumana, con fuerza sobrehumana o un oído increíble, de cuerpo más ligero que una pluma o enormemente pesado; que congelan lo que tocan, escupen fuego, filtran veneno por los dedos, se teletransportan distancias cortas, disparan rayos por los ojos, anulan cualquier veneno o pasan un día entero despiertos sin cansarse, entre muchas otras.",
+   "levels": [],
+   "createdAt": 1796436665948
+  },
+  {
+   "id": "oninos-malditos",
+   "name": "Niños Malditos",
+   "type": "Condición",
+   "parent": "oninos",
+   "img": "",
+   "desc": "Si la habilidad con la que nace un niño no es particularmente útil, se le clasifica como Niño Maldito. El texto deja este tema de lado por ahora.",
+   "levels": [],
+   "createdAt": 1796436665948
+  },
+  {
+   "id": "ogmagos",
+   "name": "Gremio de Magos",
+   "type": "Organización",
+   "parent": "",
+   "img": "",
+   "desc": "Apoya cualquier actividad relacionada con la magia: vende pergaminos, respalda la creación de implementos mágicos y más. Se puede ser miembro si al menos se domina la magia de nivel Principiante. El rango más bajo es F, y la influencia dentro del gremio hace subir el rango y da acceso a distintos tipos de ayuda.\n\nMembresía al graduarse: la mayoría de las escuelas de magia dan rango E. La Universidad de Magia es especial: da rango D, porque es el corazón del propio gremio, y se puede egresar con rango C si la investigación da frutos.\n\nEstructura: un miembro de rango A equivale a un gerente de sucursal, y el rango S forma parte del liderazgo central del gremio. El Director George es de rango S y el subdirector, de rango B.\n\nEl protagonista es miembro, pero solo de rango F.",
+   "levels": [
+    "F",
+    "E",
+    "D",
+    "C",
+    "B",
+    "A",
+    "S"
+   ],
+   "createdAt": 1796436665948
   }
  ]
 }
