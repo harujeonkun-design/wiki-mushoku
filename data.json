@@ -4105,7 +4105,13 @@
    "languages": [],
    "monsters": [],
    "ranks": [],
-   "others": [],
+   "others": [
+    {
+     "id": "oninos",
+     "v": "",
+     "lv": ""
+    }
+   ],
    "createdAt": 1795273495380,
    "sex": "masculino",
    "world": "seis-caras",
