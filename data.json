@@ -51,14 +51,9 @@
    "createdAt": 1792890170842,
    "sex": "masculino",
    "world": "japon",
-   "ages": [
-    {
-     "v": "",
-     "a": "-"
-    }
-   ],
+   "ages": [],
    "pinned": false,
-   "mentioned": false
+   "mentioned": true
   },
   {
    "id": "c1792890207907",
