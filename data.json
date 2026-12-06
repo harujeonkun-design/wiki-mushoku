@@ -5492,6 +5492,43 @@
    ],
    "monsters": [],
    "pinned": false
+  },
+  {
+   "id": "c1796596143083",
+   "createdAt": 1796596143083,
+   "name": "Carmelita",
+   "sex": "femenino",
+   "world": "seis-caras",
+   "firstApp": "Volumen 11",
+   "firstMention": "",
+   "ages": [],
+   "ranks": [],
+   "others": [],
+   "status": "vivo",
+   "tags": [],
+   "img": "",
+   "imgs": [],
+   "bio": "Era una chica con piel café clara. No podía verla muy bien debajo de su armadura, pero se veía musculosa. Supongo que estaba a mediados de sus veintes.",
+   "bios": [],
+   "nicks": [],
+   "deathVol": "",
+   "deathOut": false,
+   "mentioned": false,
+   "custom": [],
+   "parents": [],
+   "siblings": [],
+   "partners": [],
+   "children": [],
+   "branches": [],
+   "races": [],
+   "languages": [
+    "ilucha"
+   ],
+   "places": [
+    "l1793764090257"
+   ],
+   "monsters": [],
+   "pinned": false
   }
  ],
  "places": [
