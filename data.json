@@ -5471,9 +5471,11 @@
    "tags": [],
    "img": "",
    "imgs": [],
-   "bio": "Un hombre enorme con un parche sobre su ojo derecho y un tatuaje cubriendo su rostro. Él medía cerca de un metro ochenta y cinco de alto y probablemente estaba alrededor de los cuarenta años. Evidentemente era un veterano.",
+   "bio": "Un hombre enorme con un parche sobre su ojo derecho y un tatuaje cubriendo su rostro. Él medía cerca de un metro ochenta y cinco de alto y probablemente estaba alrededor de los cuarenta años. Evidentemente era un veterano.\n\nEl líder de la caravana de Galban. era el guerrero Balibadom, también conocido como Ojo de Halcón.",
    "bios": [],
-   "nicks": [],
+   "nicks": [
+    "Ojo de Halcón."
+   ],
    "deathVol": "",
    "deathOut": false,
    "mentioned": false,
