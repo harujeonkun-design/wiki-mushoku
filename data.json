@@ -7400,14 +7400,14 @@
    "id": "n1796534538029",
    "createdAt": 1796534538029,
    "name": "Súcubo",
-   "desc": "No había súcubos dentro de las razas demoniacas. Si recuerdo correctamente, las súcubos habitaban el Continente Begaritt\n\nCon alas gigantes de murciélago y garras extrañamente largas.\n\nSu piel era de un color azul brillante. Y su rostro tampoco era muy humano.\n\nAunque ella sí tenía un muy buen cuerpo.",
+   "desc": "No había súcubos dentro de las razas demoniacas. Si recuerdo correctamente, las súcubos habitaban el Continente Begaritt\n\nCon alas gigantes de murciélago y garras extrañamente largas.\n\nSu piel era de un color azul brillante. Y su rostro tampoco era muy humano.\n\nAunque ella sí tenía un muy buen cuerpo.\n\nEn términos de habilidad de combate, una Súcubo probablemente era el equivalente de un monstruo de rango E, pero usualmente era clasificada como rango C. Su habilidad de hechizar la hacía poderosa.",
    "img": "",
    "parent": "",
    "type": "",
    "places": [
     "l1793764090257"
    ],
-   "rank": "",
+   "rank": "C",
    "firstApp": "Volumen 11",
    "firstMention": ""
   },
