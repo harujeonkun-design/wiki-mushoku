@@ -5533,6 +5533,45 @@
    ],
    "monsters": [],
    "pinned": false
+  },
+  {
+   "id": "c1796597686648",
+   "createdAt": 1796597686648,
+   "name": "Tont",
+   "sex": "masculino",
+   "world": "seis-caras",
+   "firstApp": "Volumen 11",
+   "firstMention": "",
+   "ages": [],
+   "ranks": [],
+   "others": [],
+   "status": "fallecido",
+   "tags": [],
+   "img": "",
+   "imgs": [],
+   "bio": "Murió por una flecha en el corazón, en un ataque de bandidos.",
+   "bios": [],
+   "nicks": [
+    "La Gran Espada"
+   ],
+   "deathVol": "Volumen 11",
+   "deathOut": false,
+   "mentioned": false,
+   "custom": [],
+   "parents": [],
+   "siblings": [],
+   "partners": [],
+   "children": [],
+   "branches": [],
+   "races": [],
+   "languages": [
+    "ilucha"
+   ],
+   "places": [
+    "l1793764090257"
+   ],
+   "monsters": [],
+   "pinned": false
   }
  ],
  "places": [
