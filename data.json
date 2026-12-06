@@ -6041,6 +6041,15 @@
    "img": "",
    "parent": "l1795236113952",
    "type": "Bosque"
+  },
+  {
+   "id": "l1796532559796",
+   "createdAt": 1796532559796,
+   "name": "Bazaar",
+   "desc": "Una ciudad oasis llamada Bazaar.",
+   "img": "",
+   "parent": "l1793764090257",
+   "type": "Ciudad"
   }
  ],
  "branches": [
