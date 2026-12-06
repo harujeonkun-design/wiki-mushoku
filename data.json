@@ -5447,8 +5447,12 @@
    "children": [],
    "branches": [],
    "races": [],
-   "languages": [],
-   "places": [],
+   "languages": [
+    "ilucha"
+   ],
+   "places": [
+    "l1793764090257"
+   ],
    "monsters": [],
    "pinned": false
   }
