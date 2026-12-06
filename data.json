@@ -7760,6 +7760,16 @@
     "S"
    ],
    "createdAt": 1796436665948
+  },
+  {
+   "id": "o1796529006338",
+   "createdAt": 1796529006338,
+   "name": "Magia de Invocación",
+   "desc": "En este mundo, la magia de invocación generalmente está dividida entre la invocación de bestias y la invocación de espíritus.",
+   "img": "",
+   "parent": "",
+   "type": "Magia",
+   "levels": []
   }
  ]
 }
