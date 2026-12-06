@@ -7531,13 +7531,15 @@
    "id": "n1796594628181",
    "createdAt": 1796594628181,
    "name": "Grifo",
-   "desc": "",
+   "desc": "Un monstruo con el cuerpo de un león y la cabeza de un águila.",
    "img": "",
    "parent": "",
    "type": "",
-   "places": [],
+   "places": [
+    "l1793764090257"
+   ],
    "rank": "",
-   "firstApp": "",
+   "firstApp": "Volumen 11",
    "firstMention": ""
   }
  ],
