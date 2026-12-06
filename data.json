@@ -7400,11 +7400,13 @@
    "id": "n1796534538029",
    "createdAt": 1796534538029,
    "name": "Súcubo",
-   "desc": "No había súcubos dentro de las razas demoniacas. Si recuerdo correctamente, las súcubos habitaban el Continente Begaritt",
+   "desc": "No había súcubos dentro de las razas demoniacas. Si recuerdo correctamente, las súcubos habitaban el Continente Begaritt\n\ncon alas gigantes de murciélago y garras extrañamente largas.\n\nAh. Ahora que miraba con más atención, su pie era de un color azul brillante. Y su rostro tampoco era muy humano.\n\nAunque ella sí tenía un muy buen cuerpo.",
    "img": "",
    "parent": "",
    "type": "",
-   "places": [],
+   "places": [
+    "l1793764090257"
+   ],
    "rank": "",
    "firstApp": "Volumen 11",
    "firstMention": ""
