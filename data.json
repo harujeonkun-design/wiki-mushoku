@@ -6170,6 +6170,15 @@
    "img": "",
    "parent": "",
    "type": "Bosque"
+  },
+  {
+   "id": "l1796596954391",
+   "createdAt": 1796596954391,
+   "name": "Región de Nkots",
+   "desc": "",
+   "img": "",
+   "parent": "l1793764090257",
+   "type": "Región"
   }
  ],
  "branches": [
