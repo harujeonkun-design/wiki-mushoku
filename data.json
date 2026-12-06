@@ -5466,12 +5466,18 @@
    "firstMention": "",
    "ages": [],
    "ranks": [],
-   "others": [],
+   "others": [
+    {
+     "id": "ojo-poder",
+     "v": "",
+     "lv": ""
+    }
+   ],
    "status": "vivo",
    "tags": [],
    "img": "",
    "imgs": [],
-   "bio": "Un hombre enorme con un parche sobre su ojo derecho y un tatuaje cubriendo su rostro. Él medía cerca de un metro ochenta y cinco de alto y probablemente estaba alrededor de los cuarenta años. Evidentemente era un veterano.\n\nEl líder de la caravana de Galban. era el guerrero Balibadom, también conocido como Ojo de Halcón.",
+   "bio": "Un hombre enorme con un parche sobre su ojo derecho y un tatuaje cubriendo su rostro. Él medía cerca de un metro ochenta y cinco de alto y probablemente estaba alrededor de los cuarenta años. Evidentemente era un veterano.\n\nEl líder de la caravana de Galban. era el guerrero Balibadom, también conocido como Ojo de Halcón.\n\nEl hombre era musculoso y alto, y probablemente a mitad de sus cuarentas, a juzgar por las arrugas en las esquinas de sus ojos. Podías notar de un vistazo que él era del tipo sobreviviente astuto. Su cabello estaba casi rapado a los lados y la parte de atrás.\n\nSu ojo demoniaco era del mismo tipo que el de Ghislaine—le permitía ver el flujo de poder mágico en el mundo a su alrededor. Esto era de mucha utilidad a la hora de detectar enemigos.",
    "bios": [],
    "nicks": [
     "Ojo de Halcón."
