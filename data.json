@@ -7483,6 +7483,21 @@
    "rank": "S",
    "firstApp": "Volumen 11",
    "firstMention": ""
+  },
+  {
+   "id": "n1796593851407",
+   "createdAt": 1796593851407,
+   "name": "velociraptor",
+   "desc": "Un lagarto en dos patas que se parecía a un velociraptor.",
+   "img": "",
+   "parent": "",
+   "type": "",
+   "places": [
+    "l1793764090257"
+   ],
+   "rank": "",
+   "firstApp": "Volumen 11",
+   "firstMention": ""
   }
  ],
  "others": [
