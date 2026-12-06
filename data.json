@@ -6050,6 +6050,15 @@
    "img": "",
    "parent": "l1793764090257",
    "type": "Ciudad"
+  },
+  {
+   "id": "l1796533111505",
+   "createdAt": 1796533111505,
+   "name": "Bosque Lumen",
+   "desc": "La vegetación era increíblemente densa; había tantos árboles altos y viejos que sus ramas bloqueaban el sol. A decir verdad, era un lugar un poco deprimente. El suelo estaba lleno de raíces, así que con frecuencia sentías que estabas caminando sobre un piso de madera irregular. Tenías que cuidar tus pasos constantemente. Los árboles más grandes tenían raíces mucho más largas, y en algunos lugares, ellas incluso formaban algún tipo de escaleras naturales. Era casi como una mazmorra al aire libre.\n\nIncluso un cazador experimentado fácilmente podía perderse en un lugar como este. Y una vez que te salías del camino, sería demasiado fácil convertirte en la presa de un monstruo, o resbalarse y caerse de una plataforma de madera. Muchos cuerpos humanos sin dudas habían sido digeridos por este bosque a través de los siglos.",
+   "img": "",
+   "parent": "",
+   "type": "Bosque"
   }
  ],
  "branches": [
