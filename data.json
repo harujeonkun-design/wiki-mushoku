@@ -7765,7 +7765,7 @@
    "id": "o1796529006338",
    "createdAt": 1796529006338,
    "name": "Magia de Invocación",
-   "desc": "En este mundo, la magia de invocación generalmente está dividida entre la invocación de bestias y la invocación de espíritus.",
+   "desc": "En este mundo, la magia de invocación generalmente está dividida entre la invocación de bestias y la invocación de espíritus.\n\nInvocación de bestias aparentemente se refería a invocar monstruos específicos. Invocarías a una criatura inteligente usando un conjunto complejo de círculos mágicos, pagándole alguna especie de compensación, y haciéndola trabajar para ti. Esta era la clase de invocación en la que las personas generalmente pensaban cuando usaban la palabra.\n\nUsualmente, esto quería decir invocar una gran variedad de monstruos de la clase que podías encontrar en la naturaleza. Sin embargo, también era posible invocar bestias legendarias que se creía residían en otros mundos. Tampoco las invocaciones de bestias estaban limitadas a seres vivos—también era posible apuntar a objetos inanimados.\n\nPor otro lado, la invocación de espíritus era una clase muy diferente de técnica. Esto en realidad involucraba crear entidades artificiales a partir del poder mágico. En cierta forma, diseñar estos hechizos aparentemente era similar a programar.",
    "img": "",
    "parent": "",
    "type": "Magia",
