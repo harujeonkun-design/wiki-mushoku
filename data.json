@@ -7423,6 +7423,21 @@
    "rank": "B",
    "firstApp": "Volumen 11",
    "firstMention": ""
+  },
+  {
+   "id": "n1796535300335",
+   "createdAt": 1796535300335,
+   "name": "Treant Cactus",
+   "desc": "El siguiente monstruo que encontramos fue un Treant—esta vez un enemigo común. Este era un Treant Cactus verde y con espinas, en vez de un árbol andante. Era un monstruo de rango C capaz de disparar agujas hacia sus enemigos y usar magia de tierra básica. Pero, por otro lado, no era una gran amenaza.",
+   "img": "",
+   "parent": "n1794266241255",
+   "type": "",
+   "places": [
+    "l1793764090257"
+   ],
+   "rank": "C",
+   "firstApp": "Volumen 11",
+   "firstMention": ""
   }
  ],
  "others": [
