@@ -7799,6 +7799,21 @@
    "rank": "B",
    "firstApp": "Volumen 12",
    "firstMention": ""
+  },
+  {
+   "id": "n1796613251019",
+   "createdAt": 1796613251019,
+   "name": "Cráneo de Barro",
+   "desc": "Cráneo de Barro: un monstruo con forma humana cubierto de barro. Tenía un cráneo incrustado en su centro que era su punto débil. Rango A. Se veía bastante ridículo, pero era inteligente y podía usar magia para arrojarte lodo.",
+   "img": "",
+   "parent": "",
+   "type": "",
+   "places": [
+    "l1795324479543"
+   ],
+   "rank": "A",
+   "firstApp": "Volumen 12",
+   "firstMention": ""
   }
  ],
  "others": [
