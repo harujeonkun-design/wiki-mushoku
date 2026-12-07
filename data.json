@@ -7814,6 +7814,21 @@
    "rank": "A",
    "firstApp": "Volumen 12",
    "firstMention": ""
+  },
+  {
+   "id": "n1796613290489",
+   "createdAt": 1796613290489,
+   "name": "Guerrero Acorazado",
+   "desc": "Guerrero Acorazado: un conjunto de armadura oxidado de cuatro brazos, cada uno portando una hoja afilada. Un monstruo de rango A.",
+   "img": "",
+   "parent": "",
+   "type": "",
+   "places": [
+    "l1795324479543"
+   ],
+   "rank": "A",
+   "firstApp": "Volumen 12",
+   "firstMention": ""
   }
  ],
  "others": [
