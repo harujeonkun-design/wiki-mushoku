@@ -7769,6 +7769,21 @@
    "rank": "",
    "firstApp": "Volumen 11",
    "firstMention": ""
+  },
+  {
+   "id": "n1796613167437",
+   "createdAt": 1796613167437,
+   "name": "Tarántula del Camino de la Muerte",
+   "desc": "Tarántula del Camino de la Muerte: una araña enorme y venenosa. Incluso aunque era una tarántula, todavía disparaba hilo. Su veneno podía ser tratado con magia de desintoxicación de nivel Principiante. Era un monstruo de rango B",
+   "img": "",
+   "parent": "",
+   "type": "",
+   "places": [
+    "l1795324479543"
+   ],
+   "rank": "B",
+   "firstApp": "Volumen 12",
+   "firstMention": ""
   }
  ],
  "others": [
