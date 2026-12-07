@@ -7829,6 +7829,21 @@
    "rank": "A",
    "firstApp": "Volumen 12",
    "firstMention": ""
+  },
+  {
+   "id": "n1796613330589",
+   "createdAt": 1796613330589,
+   "name": "Diablo Devorador",
+   "desc": "Diablo Devorador: una bestia con largos brazos y piernas, como también garras y colmillos afilados como un cuchillo. Rango A.",
+   "img": "",
+   "parent": "",
+   "type": "",
+   "places": [
+    "l1795324479543"
+   ],
+   "rank": "A",
+   "firstApp": "Volumen 12",
+   "firstMention": ""
   }
  ],
  "others": [
