@@ -7784,6 +7784,21 @@
    "rank": "B",
    "firstApp": "Volumen 12",
    "firstMention": ""
+  },
+  {
+   "id": "n1796613200961",
+   "createdAt": 1796613200961,
+   "name": "Oruga de Hierro",
+   "desc": "Oruga de Hierro: una oruga parecida a un tanque. Pesada y dura. Rango B.",
+   "img": "",
+   "parent": "",
+   "type": "",
+   "places": [
+    "l1795324479543"
+   ],
+   "rank": "B",
+   "firstApp": "Volumen 12",
+   "firstMention": ""
   }
  ],
  "others": [
