@@ -18,7 +18,7 @@
    "parent": "",
    "img": "",
    "desc": "Aldea donde crece Rudeus y donde conoce a Roxy y a Sylphiette.",
-   "createdAt": 1797140732048
+   "createdAt": 1797140651334
   },
   {
    "id": "lsharia",
@@ -27,7 +27,7 @@
    "parent": "",
    "img": "",
    "desc": "Ciudad de la Universidad de Magia de Ranoa.",
-   "createdAt": 1797140732048
+   "createdAt": 1797140651334
   }
  ],
  "branches": [
@@ -38,7 +38,7 @@
    "parent": "",
    "img": "",
    "desc": "Familia de Paul y Zenith y sus descendientes.",
-   "createdAt": 1797140732048
+   "createdAt": 1797140651334
   },
   {
    "id": "rboreas",
@@ -47,7 +47,7 @@
    "parent": "",
    "img": "",
    "desc": "Casa noble a la que pertenece Eris.",
-   "createdAt": 1797140732048
+   "createdAt": 1797140651334
   }
  ],
  "races": [],
@@ -60,7 +60,7 @@
    "img": "",
    "desc": "Usada en el Continente Central. Es la única que no lleva el nombre de un dios. Quienes la hablan en el Continente Central se dividen en tres regiones (norte, oeste y sur), con diferencias menores entre sí, algo parecido al inglés americano y el británico. También se habla en el sur del Continente de Millis.",
    "places": [],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651335
   },
   {
    "id": "ihnorte",
@@ -70,7 +70,7 @@
    "img": "",
    "desc": "Dialecto de la lengua Humana de la región norte del Continente Central.",
    "places": [],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651335
   },
   {
    "id": "ihoeste",
@@ -80,7 +80,7 @@
    "img": "",
    "desc": "Dialecto de la región occidental. Es mutuamente entendible con el del norte, pero en otras regiones era mejor no usarlo: se pensaba que los hombres del oeste eran adinerados, y el dinero atraía atención indeseada.",
    "places": [],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651335
   },
   {
    "id": "ihsur",
@@ -90,7 +90,7 @@
    "img": "",
    "desc": "Dialecto de la lengua Humana de la región sur del Continente Central.",
    "places": [],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651335
   },
   {
    "id": "ibestia",
@@ -100,7 +100,7 @@
    "img": "",
    "desc": "Usada en la parte norte del Continente de Millis.",
    "places": [],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651335
   },
   {
    "id": "ilucha",
@@ -110,7 +110,7 @@
    "img": "",
    "desc": "Usada en el Continente Begaritt.",
    "places": [],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651335
   },
   {
    "id": "icelestial",
@@ -120,7 +120,7 @@
    "img": "",
    "desc": "Usada en el Continente Divino.",
    "places": [],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651335
   },
   {
    "id": "idemonio",
@@ -130,7 +130,7 @@
    "img": "",
    "desc": "Usada en el Continente Demoniaco.",
    "places": [],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651335
   },
   {
    "id": "imar",
@@ -140,7 +140,7 @@
    "img": "",
    "desc": "Usada a través de los mares, donde vive la gente del océano.",
    "places": [],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651335
   }
  ],
  "groups": [
@@ -150,7 +150,7 @@
    "type": "",
    "parent": "",
    "img": "",
-   "createdAt": 1797140732048,
+   "createdAt": 1797140651335,
    "desc": "Probable composición del grupo si se separa por oficio. Aunque Ghislaine solo era Santa de la Espada en ese entonces, su poder de ataque debía ser muy alto. Un grupo balanceado.",
    "members": [
     {
@@ -211,7 +211,7 @@
     "Imperial",
     "Divino"
    ],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651334
   },
   {
    "id": "oesgrima",
@@ -229,7 +229,7 @@
     "Imperial",
     "Divino"
    ],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651334
   },
   {
    "id": "oespada",
@@ -239,7 +239,7 @@
    "img": "",
    "desc": "Estilo ofensivo: la mejor defensa es un buen ataque. Se basa en movimientos de alta velocidad para golpear primero y, idealmente, terminar la pelea de un solo golpe. Lo más parecido en el mundo anterior sería el Satsuma Jigen-ryu.",
    "levels": [],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651334
   },
   {
    "id": "oagua",
@@ -249,7 +249,7 @@
    "img": "",
    "desc": "Estilo defensivo, opuesto al de la Espada: se protege de los ataques para contraatacar. Un verdadero maestro puede devolver cualquier ataque, incluso proyectiles y magia. Es el estilo elegido por guardias reales y nobles.",
    "levels": [],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651334
   },
   {
    "id": "onorte",
@@ -259,7 +259,7 @@
    "img": "",
    "desc": "Más una técnica de lucha que una estrategia general: permite adaptarse al instante a cada situación, con trucos sucios y jugarretas astutas. Enseña a tratar heridas y a pelear con postura imperfecta; es la escuela preferida de aventureros y mercenarios.",
    "levels": [],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651334
   },
   {
    "id": "oninos",
@@ -269,7 +269,7 @@
    "img": "",
    "desc": "Niños que nacen con una habilidad sobrehumana única. Suelen verse completamente normales: lo único anormal es la habilidad. Los hay que se mueven a una velocidad inhumana, con fuerza sobrehumana o un oído increíble, de cuerpo más ligero que una pluma o enormemente pesado; que congelan lo que tocan, escupen fuego, filtran veneno por los dedos, se teletransportan distancias cortas, disparan rayos por los ojos, anulan cualquier veneno o pasan un día entero despiertos sin cansarse, entre muchas otras.",
    "levels": [],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651335
   },
   {
    "id": "oninos-malditos",
@@ -279,7 +279,7 @@
    "img": "",
    "desc": "Si la habilidad con la que nace un niño no es particularmente útil, se le clasifica como Niño Maldito. El texto deja este tema de lado por ahora.",
    "levels": [],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651335
   },
   {
    "id": "ogmagos",
@@ -297,7 +297,7 @@
     "A",
     "S"
    ],
-   "createdAt": 1797140732048
+   "createdAt": 1797140651335
   }
  ]
 }
