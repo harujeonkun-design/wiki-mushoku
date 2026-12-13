@@ -349,7 +349,9 @@
    "partners": [
     "c1792992535377"
    ],
-   "children": [],
+   "children": [
+    "c1797137186717"
+   ],
    "places": [
     "l1792943773670"
    ],
@@ -759,7 +761,9 @@
    "partners": [
     "c1792896550384"
    ],
-   "children": [],
+   "children": [
+    "c1797137186717"
+   ],
    "places": [],
    "branches": [],
    "races": [
@@ -5589,6 +5593,42 @@
    "places": [
     "l1793764090257"
    ],
+   "monsters": [],
+   "pinned": false
+  },
+  {
+   "id": "c1797137186717",
+   "createdAt": 1797137186717,
+   "name": "Lucie Greyrat",
+   "sex": "femenino",
+   "world": "seis-caras",
+   "firstApp": "Volumen 12",
+   "firstMention": "",
+   "ages": [],
+   "ranks": [],
+   "others": [],
+   "status": "vivo",
+   "tags": [],
+   "img": "",
+   "imgs": [],
+   "bio": "",
+   "bios": [],
+   "nicks": [],
+   "deathVol": "",
+   "deathOut": false,
+   "mentioned": false,
+   "custom": [],
+   "parents": [
+    "c1792896550384",
+    "c1792992535377"
+   ],
+   "siblings": [],
+   "partners": [],
+   "children": [],
+   "branches": [],
+   "races": [],
+   "languages": [],
+   "places": [],
    "monsters": [],
    "pinned": false
   }
