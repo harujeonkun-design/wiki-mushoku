@@ -330,7 +330,6 @@ const mname=m=>m.c?(byId(m.c)?.name||m.name||'(personaje eliminado)'):(m.name||'
 const groupsOf=c=>D.g.filter(g=>(g.members||[]).some(m=>m.c===c.id));
 const memOf=(k,o)=>k==='o'?chars.filter(c=>c.others.some(x=>x.id===o.id)):k==='g'?chars.filter(c=>(o.members||[]).some(m=>m.c===c.id)):chars.filter(c=>c[ENT[k].key].includes(o.id));
 const skillTxt=es=>es.map(y=>y.v?` · ${esc(y.v)}: ${esc(y.lv||'sin nivel')}`:y.lv?` · ${esc(y.lv)}`:'').join('');
-/* Parentescos calculados */
 const rf=(c,k)=>(c[k]||[]).map(byId).filter(Boolean);
 const uniq=a=>[...new Map(a.map(x=>[x.id,x])).values()];
 const sibsOf=c=>uniq([...rf(c,'siblings'),...chars.filter(x=>x!==c&&x.parents.some(p=>c.parents.includes(p)))]);
@@ -340,7 +339,6 @@ function famDer(c){const par=rf(c,'parents'),kids=rf(c,'children'),sib=sibsOf(c)
 const medio=(c,o)=>{if(c.parents.length<2||o.parents.length<2)return'';const sh=c.parents.filter(p=>o.parents.includes(p)).length;return sh>0&&sh<Math.max(c.parents.length,o.parents.length)?` <span class="mut">· ${o.sex==='femenino'?'media hermana':'medio hermano'}</span>`:''};
 const lvls=o=>{const seen=new Set;let x=o;while(x&&!seen.has(x.id)){seen.add(x.id);if(x.levels&&x.levels.length)return x.levels;x=D.o.find(y=>y.id===x.parent)}return[]};
 
-/* ---- Buscador global ---- */
 const fold=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function busqView(){
   const q=fold(term.trim());
@@ -356,7 +354,6 @@ function busqView(){
    (tot?G.filter(g=>g[1].length).map(([n,a])=>{a.sort((x,y)=>x.s-y.s||byName(x.o,y.o));return `<div class="sec"><h3>${n} <span class="mut">(${a.length})</span></h3>${a.slice(0,40).map(x=>`<div class="mrow"><a class="rel res" href="#/${x.k}/${x.o.id}">${x.k==='p'?sx(x.o):''}${esc(x.o.name)}${x.k==='p'?cruz(x.o):''}</a><span class="mut">${esc(x.sub||(x.o.type||''))}</span></div>`).join('')}${a.length>40?`<p class="mut">…y ${a.length-40} más. Afina la búsqueda.</p>`:''}</div>`}).join(''):'<p class="mut">No hay nada que coincida. La búsqueda ignora mayúsculas y tildes; prueba con otra palabra.</p>');
 }
 
-/* ---- Panel de pendientes ---- */
 let IGN=new Set,OPEN=new Set,showIgn=false;
 const FRAG=/encrypted-tbn|gstatic\.com\/images|pinimg\.com/i;
 const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -404,7 +401,6 @@ function pendientes(){
   add(nom.i,'i-lugar','Sin lugar donde se habla',ents('i',o=>!(o.places||[]).length));
   add(nom.i,'i-desc','Sin descripción',ents('i',o=>!(o.desc||'').trim()));
   add(nom.o,'o-desc','Sin descripción',ents('o',o=>!(o.desc||'').trim()));
-  /* Revisión de datos */
   const R='Revisión de datos';
   const fr=[...chars.filter(c=>[c.img,...(c.imgs||[])].some(u=>FRAG.test(u||''))).map(c=>P('p',c)),...Object.keys(nom).flatMap(k=>D[k].filter(o=>FRAG.test(o.img||'')).map(o=>P(k,o)))];
   add(R,'q-frag','Imagen con enlace que puede dejar de funcionar (miniatura de Google o Pinterest)',fr);
@@ -431,7 +427,6 @@ function pendView(){
   grupos.map(g=>{const cs=ch.filter(c=>c.g===g),con=cs.filter(c=>c.items.length||(showIgn&&c.ign.length)),ok=cs.filter(c=>!c.items.length&&!(showIgn&&c.ign.length));
     return `<div class="sec"><h3>${esc(g)}</h3>${con.map(c=>`<details ${OPEN.has(c.id)?'open':''} ontoggle="this.open?OPEN.add('${c.id}'):OPEN.delete('${c.id}')"><summary style="cursor:pointer">${esc(c.t)} <span class="mut">(${c.items.length})</span></summary><div class="row" style="margin:8px 0 14px">${c.items.map(i=>chip(c,i,0)).join('')}${showIgn?c.ign.map(i=>chip(c,i,1)).join(''):''}</div></details>`).join('')}${ok.length?`<p class="mut">✓ Al día: ${ok.map(c=>esc(c.t.charAt(0).toLowerCase()+c.t.slice(1))).join(' · ')}</p>`:''}</div>`}).join('')}
 
-/* ---- Menciones: un solo regex, sin anidar enlaces ---- */
 function link(text){
   const map={},add=(k,h)=>{k=k.toLowerCase();if(k&&!map[k])map[k]=h};
   Object.keys(ENT).forEach(k=>D[k].forEach(x=>add(x.name,`#/${k}/${x.id}`)));
@@ -442,7 +437,6 @@ function link(text){
   const t=esc(text);if(!keys.length)return t;
   return t.replace(new RegExp(`(?<![\\p{L}])(${keys.join('|')})(?![\\p{L}])`,'giu'),m=>`<a href="${map[m.toLowerCase()]}">${m}</a>`)}
 
-/* ---- Vistas ---- */
 const pic=o=>{const u=o.img||(o.imgs&&o.imgs[0])||'';return u?`<img class="pic" src="${esc(u)}" alt="${esc(o.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="imgFail(this)">`:`<div class="pic" aria-hidden="true">${esc(o.name[0])}</div>`};
 const galPic=c=>{const all=[c.img,...(c.imgs||[])].filter(Boolean);if(all.length<2)return pic(c);return `<img class="pic" id="bigpic" src="${esc(all[0])}" alt="${esc(c.name)}" referrerpolicy="no-referrer" onerror="imgFail(this)"><div class="row" style="margin-top:8px">${all.map((u,i)=>`<img class="th" src="${esc(u)}" alt="Imagen ${i+1} de ${esc(c.name)}" referrerpolicy="no-referrer" loading="lazy" tabindex="0" onclick="const b=document.getElementById('bigpic');if(b&&b.tagName==='IMG')b.src=this.src" onkeydown="if(event.key=='Enter')this.click()" onerror="this.remove()">`).join('')}</div>`};
 function imgFail(i){const d=document.createElement('div');d.className=i.className;d.textContent=(i.alt||'?')[0];d.title='No se pudo cargar la imagen';i.replaceWith(d)}
@@ -517,7 +511,6 @@ function detail(c){
   ${bioHtml(c)}
   <button class="edit" onclick="openForm('${c.id}')">Editar</button> <button class="edit" onclick="pin('${c.id}')">📌 ${c.pinned?'Quitar de fijados':'Fijar arriba'}</button> <button class="del edit" onclick="del('${c.id}')">Eliminar</button></div></div>`}
 
-/* ---- Lugares, ramas, razas, idiomas, grupos y otros ---- */
 function subnav(){return `<div class="bar">${[['o','#/otros','Elementos'],['m','#/magia','Magia'],['e','#/esgrima','Esgrima'],['r','#/ramas','Ramas familiares'],['i','#/idiomas','Idiomas']].map(([k,h,n])=>`<a class="chip ${SEC==k?'on':''}" href="${h}">${n}</a>`).join('')}</div>`}
 function listE(k){
   const base=k==='m'||k==='e'?'o':k,cfg=ENT[base],arr=base==='o'?D.o.filter(o=>catOf(o)===k):D[base],t=term.toLowerCase();
@@ -563,7 +556,6 @@ function detailE(k,o){
   ${sec('Descripción',`<div style="white-space:pre-wrap;max-width:70ch">${o.desc?link(o.desc):'<span class="mut">Sin descripción todavía.</span>'}</div>`)}
   <button class="edit" onclick="openE('${k}','${o.id}')">Editar</button> <button class="del edit" onclick="delE('${k}','${o.id}')">Eliminar</button></div></div>`}
 
-/* ---- Cajas de relación reutilizables ---- */
 const poolOf=k=>SRC[k]==='c'?chars:D[SRC[k]];
 function box(k,label=LBL[k]){const pl=poolOf(k);
   return `<label>${label}</label><div class="relbox" data-k="${k}">${form.sel[k].map(i=>pl.find(o=>o.id===i)).filter(Boolean).map(o=>`<span class="rel">${esc(o.name)} <a data-rm="${o.id}" role="button" tabindex="0" aria-label="Quitar ${esc(o.name)}">×</a></span>`).join('')}<input list="dl-${SRC[k]}" placeholder="Escribe un nombre y pulsa Enter"></div>`}
@@ -582,7 +574,6 @@ function commitBoxes(root){let ok=true;root.querySelectorAll('.relbox').forEach(
   if(!form.sel[k].includes(o.id))form.sel[k].push(o.id)});return ok}
 function fillLists(){for(const [s,a] of [['c',chars],['l',D.l],['r',D.r],['z',D.z],['i',D.i],['n',D.n],['of',D.o.filter(x=>x.type==='Oficio'&&x.parent)]])$('#dl-'+s).innerHTML=a.map(x=>`<option value="${esc(x.name)}">`).join('')}
 
-/* ---- Imagen: archivo o enlace ---- */
 function imgInit(root){root.querySelector('.imgblk').innerHTML=`<label>Imagen: sube un archivo (se guarda dentro de la wiki) o pega un enlace</label><input type="file" accept="image/*" onchange="pickImg(event)"><input class="iurl" type="url" inputmode="url" placeholder="https://… enlace a la imagen" oninput="setUrl(this)" onchange="checkUrl(this)" style="margin-top:6px"><div class="iprev"></div>`;imgPrev(root,true)}
 function imgPrev(root,fill){const p=root.querySelector('.iprev');
   p.innerHTML=form.img?`<img src="${esc(form.img)}" alt="Vista previa" referrerpolicy="no-referrer" onerror="this.alt='No se pudo cargar esa imagen'"><button type="button" onclick="clearImg(this)">Quitar imagen</button>`:'';
@@ -601,7 +592,6 @@ async function galFiles(e){const fs=[...e.target.files];let n=0;for(const f of f
 function galAddUrl(){const el=$('#galUrl'),v=el.value.trim();if(!/^https?:\/\/\S+$/i.test(v))return toast('El enlace debe empezar por http:// o https://');form.imgs.push(v);galDraw()}
 function pickImg(e){const f=e.target.files[0];if(!f)return;const root=e.target.closest('dialog'),r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,360/Math.max(i.width,i.height)),cv=document.createElement('canvas');cv.width=i.width*s;cv.height=i.height*s;cv.getContext('2d').drawImage(i,0,0,cv.width,cv.height);form.img=cv.toDataURL('image/jpeg',.82);imgPrev(root,true);toast('Imagen lista')};i.onerror=()=>toast('No se pudo leer esa imagen');i.src=r.result};r.readAsDataURL(f)}
 
-/* ---- Formulario de personaje ---- */
 const drawRels=()=>{$('#rels').innerHTML=CKEYS.map(k=>box(k)).join('');wire($('#rels'),drawRels)};
 function addCF(l='',v=''){const d=document.createElement('div');d.className='cf';d.innerHTML=`<input class="cl" placeholder="Dato (Ej: Clan)" value="${esc(l)}" style="width:35%"><input class="cv" placeholder="Valor" value="${esc(v)}"><button type="button" onclick="this.parentElement.remove()" aria-label="Quitar">×</button>`;$('#cfs').appendChild(d)}
 function addRank(v='',r='',p=''){const d=document.createElement('div');d.className='rk';d.innerHTML=`<input class="kv" placeholder="Volumen (Ej: Vol. 3)" value="${esc(v)}" style="width:32%" aria-label="Volumen"><input class="kr" list="dl-rk" placeholder="Rango (Ej: F)" value="${esc(r)}" style="width:26%" aria-label="Rango"><input class="kp" list="dl-of" placeholder="Profesión (Ej: Mago)" value="${esc(p)}" aria-label="Profesión"><button type="button" onclick="this.parentElement.remove()" aria-label="Quitar rango">×</button>`;$('#ranks').appendChild(d)}
@@ -636,7 +626,6 @@ async function del(id){if(!CAN_EDIT)return toast(RO);const c=byId(id);if(!confir
   D.g.forEach(g=>(g.members||[]).forEach(m=>{if(m.c===id){m.name=m.name||c.name;m.c=''}}));
   chars=chars.filter(x=>x.id!==id);chars.forEach(o=>Object.keys(REL).forEach(k=>o[k]=(o[k]||[]).filter(i=>i!==id)));await persist();location.hash='#/';toast('Personaje eliminado')}
 
-/* ---- Formulario de lugar / rama / raza / idioma / grupo / otro ---- */
 function descendants(arr,id){const out=new Set([id]);let grow=true;while(grow){grow=false;arr.forEach(x=>{if(x.parent&&out.has(x.parent)&&!out.has(x.id)){out.add(x.id);grow=true}})}return out}
 const drawE=()=>{const k=form.kind;if(k==='o'||k==='g')return;let h=box('members',ENT[k].mem);if(k==='i')h+=box('places','Lugares donde se habla');if(k==='n')h+=box('places','Hábitat (lugares donde vive)');$('#eBoxes').innerHTML=h;wire($('#eBoxes'),drawE)};
 function addGR(v='',r=''){const d=document.createElement('div');d.className='gk';d.innerHTML=`<input class="gkv" placeholder="Volumen (Ej: Vol. 3)" value="${esc(v)}" style="width:55%" aria-label="Volumen"><select class="gkr" aria-label="Rango"><option value="">Rango</option>${['F','E','D','C','B','A','S'].map(x=>`<option ${x===r?'selected':''}>${x}</option>`).join('')}</select><button type="button" onclick="this.parentElement.remove()" aria-label="Quitar rango">×</button>`;$('#grks').appendChild(d)}
@@ -677,7 +666,6 @@ async function delE(k,id){if(!CAN_EDIT)return toast(RO);const o=getE(k,id),cfg=E
   if(k!=='g')chars.forEach(c=>{if(k==='o')c.others=c.others.filter(x=>x.id!==id);else c[cfg.key]=c[cfg.key].filter(i=>i!==id)});
   await persist();location.hash='#/'+back;toast('Eliminado')}
 
-/* ---- Nube (GitHub) ---- */
 const GHKEY='wiki_gh';
 const ghLoadCfg=()=>{try{return JSON.parse(localStorage.getItem(GHKEY)||sessionStorage.getItem(GHKEY)||'null')}catch{return null}};
 const ghSaveCfg=(c,rem)=>{try{localStorage.removeItem(GHKEY);sessionStorage.removeItem(GHKEY);(rem?localStorage:sessionStorage).setItem(GHKEY,JSON.stringify(c))}catch{}};
@@ -701,7 +689,25 @@ async function ghRead(cfg){
   let text;if(j.content&&j.encoding==='base64')text=b64d(j.content);else{const r2=await ghReq(cfg,u,{headers:{Accept:'application/vnd.github.raw+json'}});if(!r2.ok)throw new Error('No pude leer el archivo ('+r2.status+')');text=await r2.text()}
   try{return JSON.parse(text)}catch{throw new Error('El archivo de datos en GitHub no es un JSON válido.')}}
 async function ghWrite(msg){
-  const cfg=GH,body={message:msg,content:b64e(JSON.stringify(dataObj(),null,1)),branch:cfg.branch};if(SHA)body.sha=SHA;
+  const cfg=GH, actual=dataObj();
+  const totalActual=(actual.chars?.length||0)+Object.values(KDB).reduce((s,n)=>s+(actual[n]?.length||0),0);
+  if(totalActual===0){
+    throw new Error('Bloqueado por seguridad: se intentó guardar una wiki vacía.');
+  }
+  if(SHA){
+    try{
+      const prev=await ghRead(cfg);
+      if(prev){
+        const totalPrev=(prev.chars?.length||0)+Object.values(KDB).reduce((s,n)=>s+(prev[n]?.length||0),0);
+        if(totalPrev>10 && totalActual < totalPrev * 0.5){
+          throw new Error('Bloqueado por seguridad: los datos actuales tienen menos de la mitad de elementos que la versión en GitHub.');
+        }
+      }
+    }catch(err){
+      if(String(err.message||'').startsWith('Bloqueado por seguridad'))throw err;
+    }
+  }
+  const body={message:msg,content:b64e(JSON.stringify(actual,null,1)),branch:cfg.branch};if(SHA)body.sha=SHA;
   const r=await ghReq(cfg,ghFile(cfg),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(r.status===409||r.status===422){const e=new Error('conflicto');e.conflict=true;throw e}
   if(r.status===401||r.status===403)throw new Error('El token no tiene permiso de escritura en ese repositorio (debe ser «Contents: Read and write»).');
@@ -756,7 +762,6 @@ async function ghDisconnect(){
 addEventListener('beforeunload',e=>{if(MODE==='cloud'&&(dirty||saving)){e.preventDefault();e.returnValue=''}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
 
-/* ---- Copias y datos ---- */
 function aplicar(d){chars=(d.chars||[]);for(const [k,n] of Object.entries(KDB))if(d[n]!==undefined)D[k]=d[n];chars.forEach(fix);D.g.forEach(fixG)}
 async function undo(){if(!CAN_EDIT)return toast(RO);const b=await dbGet('backup');if(!b)return toast('Aún no hay copia previa');const cur=JSON.stringify(pack()),d=JSON.parse(b);
   aplicar(Array.isArray(d)?{chars:d}:d);await dbSet('backup',cur);await persist();route();toast('Copia previa restaurada')}
@@ -772,7 +777,6 @@ function importJSON(e){if(!CAN_EDIT)return toast(RO);const f=e.target.files[0];i
   await persist();route();toast('Datos importados')}catch{toast('El archivo no tiene el formato correcto')}};r.readAsText(f);e.target.value=''}
 let tt;function toast(m){$('#tmsg').textContent=m;$('#toast').style.display='flex';clearTimeout(tt);tt=setTimeout(()=>$('#toast').style.display='none',3200)}
 
-/* ---- Inicio ---- */
 [dlg,dlg2].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 let prevHash='#/';
 $('#q').oninput=e=>{term=e.target.value;if(!term.trim()){if(location.hash==='#/buscar')location.hash=prevHash;return}if(location.hash!=='#/buscar'){prevHash=location.hash||'#/';location.hash='#/buscar'}else route()};
