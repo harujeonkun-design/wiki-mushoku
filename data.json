@@ -7124,7 +7124,12 @@
    "img": "",
    "parent": "",
    "type": "",
-   "ranks": [],
+   "ranks": [
+    {
+     "v": "Volumen 13",
+     "r": "S"
+    }
+   ],
    "firstApp": "Volumen 13",
    "firstMention": "",
    "members": [
