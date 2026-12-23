@@ -7115,6 +7115,26 @@
    "firstApp": "Volumen 8",
    "firstMention": "",
    "members": []
+  },
+  {
+   "id": "g1798014259563",
+   "createdAt": 1798014259563,
+   "name": "Las Amazonas",
+   "desc": "Las integrantes de Las Amazonas, un grupo completamente femenino de rango S.",
+   "img": "",
+   "parent": "",
+   "type": "",
+   "ranks": [],
+   "firstApp": "Volumen 13",
+   "firstMention": "",
+   "members": [
+    {
+     "c": "c1795327592364",
+     "name": "",
+     "oficio": "",
+     "rol": ""
+    }
+   ]
   }
  ],
  "monsters": [
