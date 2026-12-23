@@ -5693,6 +5693,41 @@
    ],
    "monsters": [],
    "pinned": false
+  },
+  {
+   "id": "c1798012814335",
+   "createdAt": 1798012814335,
+   "name": "Grace",
+   "sex": "femenino",
+   "world": "seis-caras",
+   "firstApp": "Volumen 13",
+   "firstMention": "",
+   "ages": [],
+   "ranks": [],
+   "others": [],
+   "status": "vivo",
+   "tags": [],
+   "img": "",
+   "imgs": [],
+   "bio": "Mi nombre es Grace, y soy una caballera real.",
+   "bios": [],
+   "nicks": [],
+   "deathVol": "",
+   "deathOut": false,
+   "mentioned": false,
+   "custom": [],
+   "parents": [],
+   "siblings": [],
+   "partners": [],
+   "children": [],
+   "branches": [],
+   "races": [],
+   "languages": [],
+   "places": [
+    "l1793595231980"
+   ],
+   "monsters": [],
+   "pinned": false
   }
  ],
  "places": [
